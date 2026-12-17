@@ -579,7 +579,7 @@ export function buildBowlingExterior(mats: BowlingAlleyMaterials): BuiltBowlingE
     [25.5, 2.0, -Math.PI / 2],
   ] as Array<[number, number, number]>) {
     const poleGrp = new THREE.Group();
-    poleGrp.position.set(lx, 0, lz);
+    poleGrp.position.set(lx, -0.06, lz);
     poleGrp.rotation.y = rotY;
     addBox(poleGrp, 0.65, 0.72, 0.65, 0, 0.36, 0, mats.concreteCurb, 'LampPole_Base');
     const shaft = new THREE.Mesh(lampPoleGeo, mats.darkAnodizedMetal);
@@ -594,12 +594,12 @@ export function buildBowlingExterior(mats: BowlingAlleyMaterials): BuiltBowlingE
 
   // 2 Parked Detroit Muscle/Sedan Cars + 1 Classic Detroit Pickup Truck in the front stalls
   const carRed = buildParkedDetroitCar(mats.carBodyDetroitRed, mats, 'ParkedCar_DetroitRedCoupe');
-  carRed.position.set(8.5, -0.05, southZ + 11.7);
+  carRed.position.set(8.5, -0.06, southZ + 11.7);
   carRed.rotation.y = Math.PI + 0.04;
   contextGroup.add(carRed);
 
   const carBlue = buildParkedDetroitCar(mats.carBodyMidnightBlue, mats, 'ParkedCar_MidnightBlueSedan');
-  carBlue.position.set(-5.1, -0.05, southZ + 11.7);
+  carBlue.position.set(-5.1, -0.06, southZ + 11.7);
   carBlue.rotation.y = Math.PI - 0.03;
   contextGroup.add(carBlue);
 
@@ -613,7 +613,7 @@ export function buildBowlingExterior(mats: BowlingAlleyMaterials): BuiltBowlingE
   // Classic Detroit Pickup Truck parked in far-west stall
   const truck = new THREE.Group();
   truck.name = 'ParkedTruck_DetroitPickup';
-  truck.position.set(-12.0, -0.05, southZ + 11.9);
+  truck.position.set(-12.0, -0.07, southZ + 11.9);
   truck.rotation.y = Math.PI + 0.05;
   addBox(truck, 2.04, 0.62, 5.2, 0, 0.62, 0, mats.porcelainTeal, 'Truck_BodyLower');
   addBox(truck, 1.94, 0.72, 1.75, 0, 1.24, 0.55, mats.porcelainCream, 'Truck_Cab');
@@ -683,7 +683,7 @@ export function buildBowlingExterior(mats: BowlingAlleyMaterials): BuiltBowlingE
   }
 
   // Rear alley dumpster enclosure on the East exterior edge
-  addBox(contextGroup, 3.2, 1.65, 2.1, hw + 4.2, 0.78, -11.5, mats.darkAnodizedMetal, 'Context_AlleyDumpster');
+  addBox(contextGroup, 3.2, 1.65, 2.1, hw + 4.2, 0.765, -11.5, mats.darkAnodizedMetal, 'Context_AlleyDumpster');
 
   exteriorRoot.add(contextGroup);
 

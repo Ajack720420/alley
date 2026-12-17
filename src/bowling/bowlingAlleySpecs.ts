@@ -14,6 +14,7 @@ export type BowlingCameraId =
   | 'front_desk'
   | 'bar_lounge'
   | 'arcade_corner'
+  | 'restrooms'
   | 'cutaway_plan';
 
 export interface BowlingCameraPreset {
@@ -51,6 +52,7 @@ export interface BowlingUnityBakedLightAnchor {
     | 'Front_Desk_ProShop'
     | 'Bar_And_Grille_Lounge'
     | 'Arcade_And_Pool'
+    | 'Restrooms_Men_And_Women'
     | 'Woodward_Exterior_Marquee';
   kind: BowlingUnityLightKind;
   position: [number, number, number];
@@ -231,6 +233,16 @@ export const BOWLING_CAMERA_PRESETS: BowlingCameraPreset[] = [
     suggestedFrontCutaway: false,
   },
   {
+    id: 'restrooms',
+    label: "Men's & Women's Mid-Century Restrooms",
+    shortLabel: 'Restrooms',
+    position: [13.52, 1.76, -6.96],
+    target: [14.70, 1.24, -14.60],
+    fov: 62,
+    suggestedRoofCutaway: false,
+    suggestedFrontCutaway: false,
+  },
+  {
     id: 'cutaway_plan',
     label: 'Full Bowling Alley Cutaway Architecture',
     shortLabel: 'Cutaway',
@@ -398,6 +410,24 @@ export function buildBowlingAlleyLightAnchors(
       colorHex: isCosmic ? '#f43f5e' : '#93c5fd',
       intensity: Number((2.4 * mult).toFixed(2)),
       range: 9.0,
+      mode: 'Baked',
+    });
+  }
+
+  // 6b. Men's & Women's Restrooms Warm Ceiling Downlights (2 Point lights)
+  for (const [rx, rId, rName] of [
+    [14.3, 'mens', 'Men'],
+    [17.94, 'womens', 'Women'],
+  ] as Array<[number, string, string]>) {
+    anchors.push({
+      id: `restroom_${rId}_ceiling`,
+      name: `BakedLight_Restroom_${rName}`,
+      zone: 'Restrooms_Men_And_Women',
+      kind: 'Point',
+      position: [rx, 3.55, -12.0],
+      colorHex: '#fff3d6',
+      intensity: Number((3.0 * mult).toFixed(2)),
+      range: 10.5,
       mode: 'Baked',
     });
   }

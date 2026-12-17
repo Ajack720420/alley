@@ -6,6 +6,7 @@ import {
   buildFrontDeskArcadeAndProShop,
   buildLanesAndBowlingGear,
 } from './buildBowlingProps';
+import { buildBowlingRestrooms } from './buildBowlingRestrooms';
 
 export interface BuiltBowlingInterior {
   interiorRoot: THREE.Group;
@@ -528,8 +529,8 @@ function createHvacClevisHangerGeometry(): THREE.ExtrudeGeometry {
   const s = new THREE.Shape();
   s.moveTo(-0.12, 0.27);
   s.quadraticCurveTo(-0.035, 0.305, -0.032, 0.34);
-  s.lineTo(-0.032, 0.56);
-  s.lineTo(0.032, 0.56);
+  s.lineTo(-0.032, 0.476);
+  s.lineTo(0.032, 0.476);
   s.lineTo(0.032, 0.34);
   s.quadraticCurveTo(0.035, 0.305, 0.12, 0.27);
   s.lineTo(0.105, 0.252);
@@ -544,6 +545,39 @@ function createHvacClevisHangerGeometry(): THREE.ExtrudeGeometry {
     bevelSegments: 1,
   });
   geo.translate(0, 0, -0.023);
+  return geo;
+}
+
+/** Sculpted beveled steel air-supply diffuser register collar mounted on the spiral HVAC ducts (ExtrudeGeometry). */
+function createHvacDiffuserCollarGeometry(): THREE.ExtrudeGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(-0.34, -0.085);
+  s.lineTo(0.34, -0.085);
+  s.lineTo(0.36, -0.062);
+  s.lineTo(0.36, 0.062);
+  s.lineTo(0.34, 0.085);
+  s.lineTo(-0.34, 0.085);
+  s.lineTo(-0.36, 0.062);
+  s.lineTo(-0.36, -0.062);
+  s.closePath();
+
+  const hole = new THREE.Path();
+  hole.moveTo(-0.29, -0.048);
+  hole.lineTo(0.29, -0.048);
+  hole.lineTo(0.29, 0.048);
+  hole.lineTo(-0.29, 0.048);
+  hole.closePath();
+  s.holes.push(hole);
+
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: 0.045,
+    bevelEnabled: true,
+    bevelThickness: 0.008,
+    bevelSize: 0.006,
+    bevelSegments: 2,
+  });
+  geo.translate(0, 0, -0.0225);
+  geo.rotateY(Math.PI / 2);
   return geo;
 }
 
@@ -799,26 +833,26 @@ export function buildBowlingInterior(mats: BowlingAlleyMaterials): BuiltBowlingI
   // Interior Painted Brick Walls & Walnut Wainscoting Accent with Molded Ogee Chair-Rail, Beveled Pilaster Stiles & Raised Millwork Bays
   addBox(staticArch, 0.14, 5.3, 39.0, -19.93, 2.65, 0.5, mats.interiorDrywall, 'IntWall_WestMain', false, true);
   addBox(staticArch, 0.14, 5.3, 39.0, 19.93, 2.65, 0.5, mats.interiorDrywall, 'IntWall_EastMain', false, true);
-  addBox(staticArch, 0.08, 1.35, 38.6, -19.84, concY + 0.675, 0.5, mats.walnutPanel, 'IntWainscot_West');
-  const chairRailGeo = createWainscotChairRailGeometry(38.6);
+  addBox(staticArch, 0.08, 1.35, 38.2, -19.84, concY + 0.675, 0.7, mats.walnutPanel, 'IntWainscot_West');
+  const chairRailGeo = createWainscotChairRailGeometry(38.2);
   const wainscotCapW = new THREE.Mesh(chairRailGeo, mats.cappingWood);
-  wainscotCapW.position.set(-19.82, concY + 1.36, 0.5);
+  wainscotCapW.position.set(-19.82, concY + 1.36, 0.7);
   wainscotCapW.name = 'IntWainscotCap_West';
   staticArch.add(wainscotCapW);
-  const baseboardGeo = createBaseboardMoldingGeometry(38.6);
+  const baseboardGeo = createBaseboardMoldingGeometry(38.2);
   const baseboardW = new THREE.Mesh(baseboardGeo, mats.darkAnodizedMetal);
-  baseboardW.position.set(-19.83, concY + 0.065, 0.5);
+  baseboardW.position.set(-19.83, concY + 0.065, 0.7);
   baseboardW.name = 'IntBaseboard_West';
   staticArch.add(baseboardW);
-  addBox(staticArch, 0.08, 1.35, 38.6, 19.84, concY + 0.675, 0.5, mats.walnutPanel, 'IntWainscot_East');
+  addBox(staticArch, 0.08, 1.35, 38.2, 19.84, concY + 0.675, 0.7, mats.walnutPanel, 'IntWainscot_East');
   const wainscotCapE = new THREE.Mesh(chairRailGeo, mats.cappingWood);
   wainscotCapE.rotation.y = Math.PI;
-  wainscotCapE.position.set(19.82, concY + 1.36, 0.5);
+  wainscotCapE.position.set(19.82, concY + 1.36, 0.7);
   wainscotCapE.name = 'IntWainscotCap_East';
   staticArch.add(wainscotCapE);
   const baseboardE = new THREE.Mesh(baseboardGeo, mats.darkAnodizedMetal);
   baseboardE.rotation.y = Math.PI;
-  baseboardE.position.set(19.83, concY + 0.065, 0.5);
+  baseboardE.position.set(19.83, concY + 0.065, 0.7);
   baseboardE.name = 'IntBaseboard_East';
   staticArch.add(baseboardE);
   const stileGeo = createBeveledStileGeometry();
@@ -996,6 +1030,16 @@ export function buildBowlingInterior(mats: BowlingAlleyMaterials): BuiltBowlingI
     foulLed.position.set(pairX, 0.155, BOWLING_DIMS.foulLineZ + 0.098);
     foulLed.name = `FoulSensorLED_${p}`;
     staticArch.add(foulLed);
+    // Brushed chrome optical foul-beam emitter eye rings flanking each foul-line detector pod
+    for (const sideEye of [-1, 1]) {
+      const eyeRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.022, 0.0055, 8, 14),
+        mats.chromeMetal,
+      );
+      eyeRing.rotation.y = Math.PI / 2;
+      eyeRing.position.set(pairX + sideEye * 0.114, 0.145, BOWLING_DIMS.foulLineZ);
+      staticArch.add(eyeRing);
+    }
 
     // Sculpted crowned outer capping divider between pairs
     if (p < BOWLING_DIMS.lanePairCount - 1) {
@@ -1172,11 +1216,14 @@ export function buildBowlingInterior(mats: BowlingAlleyMaterials): BuiltBowlingI
   louverInst.computeBoundingSphere();
   ceilingFixturesGroup.add(louverInst);
 
-  // Twin Galvanized Spiral HVAC Ducts with fabricated seam flanges & curved steel clevis saddle hangers
+  // Twin Galvanized Spiral HVAC Ducts with fabricated seam flanges, curved steel clevis saddle hangers & air-supply diffuser collars
   const ductGeo = new THREE.CylinderGeometry(0.28, 0.28, 35.0, 16);
   ductGeo.rotateX(Math.PI / 2);
   const flangeGeo = new THREE.TorusGeometry(0.295, 0.018, 6, 16);
   const clevisHangerGeo = createHvacClevisHangerGeometry();
+  const hvacDiffuserGeo = createHvacDiffuserCollarGeometry();
+  const hvacLouverBarGeo = new THREE.CylinderGeometry(0.006, 0.006, 0.56, 6);
+  hvacLouverBarGeo.rotateX(Math.PI / 2);
   for (const dx of [-15.2, 14.4]) {
     const duct = new THREE.Mesh(ductGeo, mats.hvacDuct);
     duct.position.set(dx, 4.72, 1.0);
@@ -1190,6 +1237,20 @@ export function buildBowlingInterior(mats: BowlingAlleyMaterials): BuiltBowlingI
       hanger.position.set(dx, 4.72, fz);
       hanger.name = `HVACStrap_${dx}_${fz}`;
       ceilingFixturesGroup.add(hanger);
+    }
+    const inwardDir = dx < 0 ? 1 : -1;
+    for (const dz of [-9.5, -3.5, 2.5, 8.5, 14.5]) {
+      const diffGroup = new THREE.Group();
+      diffGroup.position.set(dx + inwardDir * 0.225, 4.54, dz);
+      diffGroup.rotation.z = inwardDir * -0.58;
+      diffGroup.name = `HVACDiffuser_${dx < 0 ? 'W' : 'E'}_${dz}`;
+      diffGroup.add(new THREE.Mesh(hvacDiffuserGeo, mats.darkAnodizedMetal));
+      for (const lvOff of [-0.026, 0.0, 0.026]) {
+        const vane = new THREE.Mesh(hvacLouverBarGeo, mats.hvacDuct);
+        vane.position.set(inwardDir * 0.012, lvOff, 0);
+        diffGroup.add(vane);
+      }
+      ceilingFixturesGroup.add(diffGroup);
     }
   }
 
@@ -1287,7 +1348,7 @@ export function buildBowlingInterior(mats: BowlingAlleyMaterials): BuiltBowlingI
   const sconceWashGeo = new THREE.PlaneGeometry(1.18, 2.12);
   const sconceSpecs: Array<{ x: number; dir: number; zs: number[] }> = [
     { x: -19.86, dir: 1, zs: [-11.8, -8.2, -3.7, 5.25, 16.6] },
-    { x: 19.86, dir: -1, zs: [-9.6, -5.2, -0.5, 4.35, 15.6] },
+    { x: 19.86, dir: -1, zs: [-4.65, -0.5, 4.35, 15.6] },
   ];
   for (const wall of sconceSpecs) {
     for (const sz of wall.zs) {
@@ -1360,6 +1421,10 @@ export function buildBowlingInterior(mats: BowlingAlleyMaterials): BuiltBowlingI
   const lanesAndGearGroup = buildLanesAndBowlingGear(mats);
   const barAndLoungeGroup = buildDetroitBarAndLounge(mats);
   const arcadeAndDeskGroup = buildFrontDeskArcadeAndProShop(mats);
+  const { restroomsGroup, restroomsCeilingGroup } = buildBowlingRestrooms(mats);
+
+  arcadeAndDeskGroup.add(restroomsGroup);
+  ceilingFixturesGroup.add(restroomsCeilingGroup);
 
   interiorRoot.add(lanesAndGearGroup);
   interiorRoot.add(barAndLoungeGroup);

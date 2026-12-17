@@ -32,8 +32,8 @@ test('computeLaneLayout returns 12 regulation lanes cleanly centered inside the 
   assert.ok(BOWLING_DIMS.eastWallX - rightMostEdge >= 8.0, 'East arcade/desk wing needs >= 8.0m width');
 });
 
-test('all 7 bowling camera presets are unique, valid, and retrievable', () => {
-  assert.equal(BOWLING_CAMERA_PRESETS.length, 7);
+test('all 8 bowling camera presets are unique, valid, and retrievable', () => {
+  assert.equal(BOWLING_CAMERA_PRESETS.length, 8);
   const seen = new Set<string>();
   for (const cam of BOWLING_CAMERA_PRESETS) {
     assert.ok(!seen.has(cam.id), `Duplicate camera id ${cam.id}`);
@@ -43,6 +43,7 @@ test('all 7 bowling camera presets are unique, valid, and retrievable', () => {
     assert.equal(cam.target.length, 3);
     assert.equal(getBowlingCameraPresetById(cam.id).id, cam.id);
   }
+  assert.ok(seen.has('restrooms'), 'Restrooms camera preset must be registered');
 });
 
 test('buildBowlingAlleyLightAnchors scales with neonIntensity and adapts for Cosmic Bowl mode', () => {
@@ -59,13 +60,15 @@ test('buildBowlingAlleyLightAnchors scales with neonIntensity and adapts for Cos
     lightingPreset: 'cosmic_bowl',
   });
 
-  assert.ok(leagueAnchors.length >= 34, `Expected >= 34 light anchors, got ${leagueAnchors.length}`);
+  assert.ok(leagueAnchors.length >= 36, `Expected >= 36 light anchors, got ${leagueAnchors.length}`);
   assert.equal(leagueAnchors.length, boostedAnchors.length);
   assert.ok(boostedAnchors[0].intensity > leagueAnchors[0].intensity);
 
   const leagueLaneLight = leagueAnchors.find((a) => a.zone === 'Bowling_Lanes_Deck');
   const cosmicLaneLight = cosmicAnchors.find((a) => a.zone === 'Bowling_Lanes_Deck');
+  const restroomLights = leagueAnchors.filter((a) => a.zone === 'Restrooms_Men_And_Women');
   assert.ok(leagueLaneLight && cosmicLaneLight);
+  assert.equal(restroomLights.length, 2, 'Expected 2 baked restroom light anchors (Men and Women)');
   assert.notEqual(leagueLaneLight.colorHex, cosmicLaneLight.colorHex);
 
   const defaults = createDefaultBowlingOptions();

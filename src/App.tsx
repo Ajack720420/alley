@@ -595,6 +595,7 @@ export default function App() {
       'front_desk',
       'bar_lounge',
       'arcade_corner',
+      'restrooms',
       'cutaway_plan',
     ];
     const fordCams: FordCameraId[] = [
@@ -634,15 +635,17 @@ export default function App() {
       }
       const k = e.key.toLowerCase();
       const digit = Number(k);
-      if (digit >= 1 && digit <= 7) {
+      if (digit >= 1 && digit <= 8) {
         if (activeBuilding === 'bowling_alley') {
-          handleSelectBowlingCamera(bowlingCams[digit - 1]);
-        } else if (activeBuilding === 'ford_plant') {
-          handleSelectFordCamera(fordCams[digit - 1]);
-        } else if (activeBuilding === 'oakland_jail') {
-          handleSelectJailCamera(jailCams[digit - 1]);
-        } else {
-          handleSelectFillmoreCamera(fillmoreCams[digit - 1]);
+          if (digit <= bowlingCams.length) handleSelectBowlingCamera(bowlingCams[digit - 1]);
+        } else if (digit <= 7) {
+          if (activeBuilding === 'ford_plant') {
+            handleSelectFordCamera(fordCams[digit - 1]);
+          } else if (activeBuilding === 'oakland_jail') {
+            handleSelectJailCamera(jailCams[digit - 1]);
+          } else {
+            handleSelectFillmoreCamera(fillmoreCams[digit - 1]);
+          }
         }
       } else if (k === 'h') {
         setDockExpanded((d) => !d);

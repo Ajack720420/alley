@@ -305,6 +305,14 @@ export function createBowlingStudioScene(
   exteriorMarqueeLight.position.set(-4.0, 7.5, 27.5);
   scene.add(exteriorMarqueeLight);
 
+  const mensRestroomLight = new THREE.PointLight(0xfff1d8, 22, 18, 1.32);
+  mensRestroomLight.position.set(14.3, 3.22, -11.6);
+  scene.add(mensRestroomLight);
+
+  const womensRestroomLight = new THREE.PointLight(0xfff1d8, 22, 18, 1.32);
+  womensRestroomLight.position.set(17.94, 3.22, -11.6);
+  scene.add(womensRestroomLight);
+
   // Optional GPU RectAreaLights for authentic soft reflections down the oiled maple lanes
   const gpuAreaLights: THREE.RectAreaLight[] = [];
   if (!isSoftwareGl) {
@@ -367,6 +375,10 @@ export function createBowlingStudioScene(
       barLoungeLight.intensity = 34 * f;
       exteriorMarqueeLight.color.setHex(0xffae66);
       exteriorMarqueeLight.intensity = 64 * f;
+      mensRestroomLight.color.setHex(0xfff0d4);
+      mensRestroomLight.intensity = 24 * f;
+      womensRestroomLight.color.setHex(0xfff0d4);
+      womensRestroomLight.intensity = 24 * f;
       for (const rl of gpuAreaLights) {
         rl.color.setHex(0xffecd0);
         rl.intensity = 2.8 * f;
@@ -399,6 +411,10 @@ export function createBowlingStudioScene(
       barLoungeLight.intensity = 34 * f;
       exteriorMarqueeLight.color.setHex(0x38bdf8);
       exteriorMarqueeLight.intensity = 52 * f;
+      mensRestroomLight.color.setHex(0xffe6ba);
+      mensRestroomLight.intensity = 18 * f;
+      womensRestroomLight.color.setHex(0xffe6ba);
+      womensRestroomLight.intensity = 18 * f;
       for (const rl of gpuAreaLights) {
         rl.color.setHex(0x6366f1);
         rl.intensity = 2.6 * f;
@@ -431,6 +447,10 @@ export function createBowlingStudioScene(
       barLoungeLight.intensity = 38 * f;
       exteriorMarqueeLight.color.setHex(0xffd8a8);
       exteriorMarqueeLight.intensity = 24 * f;
+      mensRestroomLight.color.setHex(0xfff6e5);
+      mensRestroomLight.intensity = 28 * f;
+      womensRestroomLight.color.setHex(0xfff6e5);
+      womensRestroomLight.intensity = 28 * f;
       for (const rl of gpuAreaLights) {
         rl.color.setHex(0xfff4e0);
         rl.intensity = 3.0 * f;
@@ -463,6 +483,10 @@ export function createBowlingStudioScene(
       barLoungeLight.intensity = 52 * f;
       exteriorMarqueeLight.color.setHex(0xffffff);
       exteriorMarqueeLight.intensity = 36 * f;
+      mensRestroomLight.color.setHex(0xffffff);
+      mensRestroomLight.intensity = 36 * f;
+      womensRestroomLight.color.setHex(0xffffff);
+      womensRestroomLight.intensity = 36 * f;
       for (const rl of gpuAreaLights) {
         rl.color.setHex(0xffffff);
         rl.intensity = 3.8 * f;
@@ -495,6 +519,10 @@ export function createBowlingStudioScene(
       barLoungeLight.intensity = 44 * f;
       exteriorMarqueeLight.color.setHex(0xfff5e4);
       exteriorMarqueeLight.intensity = 34 * f;
+      mensRestroomLight.color.setHex(0xfff5e4);
+      mensRestroomLight.intensity = 32 * f;
+      womensRestroomLight.color.setHex(0xfff5e4);
+      womensRestroomLight.intensity = 32 * f;
       for (const rl of gpuAreaLights) {
         rl.color.setHex(0xffffff);
         rl.intensity = 3.2 * f;

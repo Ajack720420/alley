@@ -72,7 +72,7 @@ export function BowlingInspector({
 
         <p className="text-[11px] leading-relaxed text-zinc-400">
           Exports Woodward Lanes Detroit with 12 oiled maple lanes, Googie exterior signage,
-          40 baked light anchors, and a Unity 6 Lightmap UV2 C# Editor script.
+          42 baked light anchors, and a Unity 6 Lightmap UV2 C# Editor script.
         </p>
 
         <button

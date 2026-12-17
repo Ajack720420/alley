@@ -2269,6 +2269,117 @@ function createSunburstRayGeometry(length = 0.28): THREE.ExtrudeGeometry {
   return geo;
 }
 
+/** Mid-century Googie winged brass crest arch crowning each overhead scoring monitor (ExtrudeGeometry). */
+function createMonitorCrownCrestGeometry(): THREE.ExtrudeGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(-0.44, 0.0);
+  s.lineTo(0.44, 0.0);
+  s.lineTo(0.32, 0.032);
+  s.quadraticCurveTo(0.14, 0.055, 0.0, 0.115);
+  s.quadraticCurveTo(-0.14, 0.055, -0.32, 0.032);
+  s.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: 0.064,
+    bevelEnabled: true,
+    bevelThickness: 0.008,
+    bevelSize: 0.006,
+    bevelSegments: 2,
+  });
+  geo.translate(0, 0, -0.032);
+  return geo;
+}
+
+/** Turned brass bowler rosin-powder bowl mounted beside each scoring console pedestal (LatheGeometry). */
+function createRosinDishGeometry(): THREE.LatheGeometry {
+  const pts = [
+    new THREE.Vector2(0.0, 0.0),
+    new THREE.Vector2(0.032, 0.0),
+    new THREE.Vector2(0.058, 0.022),
+    new THREE.Vector2(0.068, 0.046),
+    new THREE.Vector2(0.062, 0.050),
+    new THREE.Vector2(0.048, 0.024),
+    new THREE.Vector2(0.0, 0.016),
+  ];
+  return new THREE.LatheGeometry(pts, 16);
+}
+
+/** Mid-century tapered chrome cocktail ice bucket with stepped rim collar (LatheGeometry). */
+function createIceBucketGeometry(): THREE.LatheGeometry {
+  const pts = [
+    new THREE.Vector2(0.0, 0.0),
+    new THREE.Vector2(0.072, 0.0),
+    new THREE.Vector2(0.078, 0.016),
+    new THREE.Vector2(0.095, 0.165),
+    new THREE.Vector2(0.102, 0.182),
+    new THREE.Vector2(0.092, 0.188),
+    new THREE.Vector2(0.084, 0.162),
+    new THREE.Vector2(0.068, 0.02),
+    new THREE.Vector2(0.0, 0.018),
+  ];
+  return new THREE.LatheGeometry(pts, 18);
+}
+
+/** Curved tubular chrome bale handle arching across the cocktail ice bucket (TubeGeometry). */
+function createIceBucketHandleGeometry(): THREE.TubeGeometry {
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.098, 0.16, 0),
+    new THREE.Vector3(-0.112, 0.245, 0),
+    new THREE.Vector3(0.0, 0.295, 0),
+    new THREE.Vector3(0.112, 0.245, 0),
+    new THREE.Vector3(0.098, 0.16, 0),
+  ]);
+  return new THREE.TubeGeometry(curve, 18, 0.0065, 8, false);
+}
+
+/** Miniature angled brushed-brass Pro Shop ball-weight spec easel plaque (ExtrudeGeometry). */
+function createMiniEaselGeometry(): THREE.ExtrudeGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(-0.026, 0.0);
+  s.lineTo(0.026, 0.0);
+  s.lineTo(0.026, 0.009);
+  s.lineTo(-0.010, 0.056);
+  s.lineTo(-0.022, 0.050);
+  s.lineTo(0.012, 0.009);
+  s.lineTo(-0.026, 0.009);
+  s.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: 0.088,
+    bevelEnabled: true,
+    bevelThickness: 0.003,
+    bevelSize: 0.002,
+    bevelSegments: 1,
+  });
+  geo.translate(0, 0, -0.044);
+  geo.rotateY(Math.PI / 2);
+  return geo;
+}
+
+/** Heirloom scalloped-end walnut billiard tally-bead wire frame backboard (ExtrudeGeometry). */
+function createBeadScorerEndPostGeometry(): THREE.ExtrudeGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(-0.032, -0.14);
+  s.lineTo(0.032, -0.14);
+  s.quadraticCurveTo(0.048, -0.07, 0.036, 0.0);
+  s.quadraticCurveTo(0.048, 0.07, 0.032, 0.14);
+  s.lineTo(-0.032, 0.14);
+  s.quadraticCurveTo(-0.048, 0.07, -0.036, 0.0);
+  s.quadraticCurveTo(-0.048, -0.07, -0.032, -0.14);
+  s.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: 0.052,
+    bevelEnabled: true,
+    bevelThickness: 0.006,
+    bevelSize: 0.005,
+    bevelSegments: 2,
+  });
+  geo.translate(0, 0, -0.026);
+  geo.rotateY(-Math.PI / 2);
+  return geo;
+}
+
 /** Builds a realistic 3-hole bowling ball (smooth high-subdivision sphere + 2 recessed finger holes + 1 thumb hole). */
 function createBowlingBallGroup(
   ballGeo: THREE.SphereGeometry,
@@ -2395,13 +2506,13 @@ export function buildLanesAndBowlingGear(mats: BowlingAlleyMaterials): THREE.Gro
   const fingerHoleGeo = new THREE.CylinderGeometry(0.011, 0.0095, 0.005, 10);
   const thumbHoleGeo = new THREE.CylinderGeometry(0.0135, 0.0115, 0.005, 10);
   const liveBall1 = createBowlingBallGroup(ballGeo, mats.ballRedPearl, fingerHoleGeo, thumbHoleGeo, mats.gutterDark);
-  liveBall1.position.set(lanes[4].centerX + 0.08, 0.118, -9.2);
+  liveBall1.position.set(lanes[4].centerX + 0.08, 0.124, -9.2);
   liveBall1.rotation.set(0.45, 0.3, -0.25);
   liveBall1.name = 'Prop_LiveBall_Lane5';
   group.add(liveBall1);
 
   const liveBall2 = createBowlingBallGroup(ballGeo, mats.ballBlueSwirl, fingerHoleGeo, thumbHoleGeo, mats.gutterDark);
-  liveBall2.position.set(lanes[1].centerX - 0.12, 0.118, -3.4);
+  liveBall2.position.set(lanes[1].centerX - 0.12, 0.124, -3.4);
   liveBall2.rotation.set(-0.35, 0.8, 0.4);
   liveBall2.name = 'Prop_LiveBall_Lane2';
   group.add(liveBall2);
@@ -2464,16 +2575,17 @@ export function buildLanesAndBowlingGear(mats: BowlingAlleyMaterials): THREE.Gro
     const pairGroup = new THREE.Group();
     pairGroup.name = `LanePair_${p + 1}_ReturnAndSeating`;
 
-    // Sculpted Brunswick/AMF-style Streamlined Teardrop Ball Return Hood at front of approach (z = 4.42)
+    // Sculpted Brunswick/AMF-style Streamlined Teardrop Ball Return Hood seated flush on maple approach deck (Y = +0.015)
+    const retY = 0.033;
     const baseMesh = new THREE.Mesh(returnBaseGeo, mats.darkAnodizedMetal);
-    baseMesh.position.set(px, 0.0, 4.42);
+    baseMesh.position.set(px, retY, 4.42);
     baseMesh.castShadow = true;
     baseMesh.receiveShadow = true;
     baseMesh.name = `BallReturn_Base_${p}`;
     pairGroup.add(baseMesh);
 
     const hoodTop = new THREE.Mesh(returnHoodGeo, p % 2 === 0 ? mats.ballReturnTealMat : mats.ballReturnRedMat);
-    hoodTop.position.set(px, 0.0, 4.42);
+    hoodTop.position.set(px, retY, 4.42);
     hoodTop.castShadow = true;
     hoodTop.receiveShadow = true;
     hoodTop.name = `BallReturn_Hood_${p}`;
@@ -2481,44 +2593,44 @@ export function buildLanesAndBowlingGear(mats: BowlingAlleyMaterials): THREE.Gro
 
     // Beltline chrome bumper trim + twin contoured curved chrome racing ribs
     const beltTrim = new THREE.Mesh(createRoundedRectTopGeometry(0.57, 0.96, 0.042, 0.08), mats.chromeMetal);
-    beltTrim.position.set(px, 0.505, 4.42);
+    beltTrim.position.set(px, 0.505 + retY, 4.42);
     pairGroup.add(beltTrim);
     for (const ribX of [-0.145, 0.145]) {
       const rib = new THREE.Mesh(returnRibGeo, mats.chromeMetal);
-      rib.position.set(px + ribX, 0.0, 4.42);
+      rib.position.set(px + ribX, retY, 4.42);
       pairGroup.add(rib);
     }
     // Recessed arched ball-exit throat + subtle cyan blower accent strip
     const throatRing = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.022, 8, 16, Math.PI), mats.chromeMetal);
-    throatRing.position.set(px, 0.525, 4.885);
+    throatRing.position.set(px, 0.525 + retY, 4.885);
     pairGroup.add(throatRing);
     const throatCav = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.08, 14, 1, false, 0, Math.PI), mats.gutterDark);
     throatCav.rotation.z = Math.PI / 2;
     throatCav.rotation.y = Math.PI / 2;
-    throatCav.position.set(px, 0.525, 4.86);
+    throatCav.position.set(px, 0.525 + retY, 4.86);
     pairGroup.add(throatCav);
     const blowerLedGeo = new THREE.CylinderGeometry(0.013, 0.013, 0.24, 8);
     blowerLedGeo.rotateZ(Math.PI / 2);
     const blowerLed = new THREE.Mesh(blowerLedGeo, mats.neonCyanTube);
-    blowerLed.position.set(px, 0.725, 4.885);
+    blowerLed.position.set(px, 0.725 + retY, 4.885);
     blowerLed.name = `BallReturn_BlowerLED_${p}`;
     pairGroup.add(blowerLed);
     // Brushed-brass mid-century Woodward emblem medallion centered above the chrome exit arch
     const hoodBadge = new THREE.Mesh(createTurnedCollarGeometry(0.044, 0.032, 0.014), mats.brassAccent);
     hoodBadge.rotation.x = Math.PI / 2;
-    hoodBadge.position.set(px, 0.655, 4.892);
+    hoodBadge.position.set(px, 0.655 + retY, 4.892);
     pairGroup.add(hoodBadge);
 
     // Sculpted chrome trumpet hand-dryer blower nozzle atop the teardrop crown
     const blower = new THREE.Mesh(blowerGeo, mats.chromeMetal);
-    blower.position.set(px, 0.79, 4.40);
+    blower.position.set(px, 0.79 + retY, 4.40);
     pairGroup.add(blower);
     const blowerVent = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.04, 12), mats.gutterDark);
-    blowerVent.position.set(px, 0.855, 4.40);
+    blowerVent.position.set(px, 0.855 + retY, 4.40);
     pairGroup.add(blowerVent);
 
     // Double-tier tubular chrome ball return rack extending into bowler pit with turned rail collars & rubber stop pad
-    for (const tierY of [0.65, 0.31]) {
+    for (const tierY of [0.665, 0.325]) {
       for (const rx of [-0.14, 0.14]) {
         const rail = new THREE.Mesh(rackRailGeo, mats.chromeMetal);
         rail.position.set(px + rx, tierY, 5.78);
@@ -2532,17 +2644,17 @@ export function buildLanesAndBowlingGear(mats: BowlingAlleyMaterials): THREE.Gro
       }
     }
     const endPost = new THREE.Mesh(rackEndPostGeo, mats.darkAnodizedMetal);
-    endPost.position.set(px, 0.0, 6.68);
+    endPost.position.set(px, 0.012, 6.68);
     endPost.castShadow = true;
     endPost.name = `BallRack_EndPost_${p}`;
     pairGroup.add(endPost);
     const endCap = new THREE.Mesh(createRoundedRectTopGeometry(0.38, 0.17, 0.032, 0.04), mats.chromeMetal);
-    endCap.position.set(px, 0.71, 6.68);
+    endCap.position.set(px, 0.722, 6.68);
     pairGroup.add(endCap);
 
     // Populate 8 glossy multicolored 3-hole bowling balls on each pair's rack!
     for (let b = 0; b < 8; b++) {
-      const tierY = b < 5 ? 0.77 : 0.43;
+      const tierY = b < 5 ? 0.785 : 0.445;
       const bz = b < 5 ? 5.05 + b * 0.34 : 5.25 + (b - 5) * 0.38;
       const bMat = ballMats[(p * 3 + b) % ballMats.length];
       const ball = createBowlingBallGroup(ballGeo, bMat, fingerHoleGeo, thumbHoleGeo, mats.gutterDark);
@@ -2556,6 +2668,19 @@ export function buildLanesAndBowlingGear(mats: BowlingAlleyMaterials): THREE.Gro
     pedMesh.position.set(px, 0.0, 6.95);
     pedMesh.castShadow = true;
     pairGroup.add(pedMesh);
+    // Side-mounted curved chrome bracket + turned brass rosin-powder dish & bowler grip pouch
+    const rosinArm = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.16, 8), mats.chromeMetal);
+    rosinArm.rotation.z = Math.PI / 2;
+    rosinArm.position.set(px + 0.085, 0.72, 6.95);
+    pairGroup.add(rosinArm);
+    const rosinDish = new THREE.Mesh(createRosinDishGeometry(), mats.brassAccent);
+    rosinDish.position.set(px + 0.168, 0.71, 6.95);
+    rosinDish.name = `ScoringConsole_RosinCup_${p}`;
+    pairGroup.add(rosinDish);
+    const rosinPouch = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 8), mats.porcelainCream);
+    rosinPouch.scale.set(1.1, 0.58, 0.95);
+    rosinPouch.position.set(px + 0.168, 0.742, 6.95);
+    pairGroup.add(rosinPouch);
 
     const headGroup = new THREE.Group();
     headGroup.position.set(px, 0.955, 6.95);
@@ -2692,8 +2817,8 @@ export function buildLanesAndBowlingGear(mats: BowlingAlleyMaterials): THREE.Gro
     const monGroup = new THREE.Group();
     monGroup.position.set(px, 3.55, 2.85);
     for (const rx of [-0.62, 0.62]) {
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.7, 10), mats.darkAnodizedMetal);
-      rod.position.set(rx, 0.88, 0);
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.16, 10), mats.darkAnodizedMetal);
+      rod.position.set(rx, 1.07, 0);
       monGroup.add(rod);
       const turnbuckle = new THREE.Mesh(turnbuckleGeo, mats.brassAccent);
       turnbuckle.position.set(rx, 1.02, 0);
@@ -2703,7 +2828,7 @@ export function buildLanesAndBowlingGear(mats: BowlingAlleyMaterials): THREE.Gro
       monGroup.add(collar);
       const ceilFlange = new THREE.Mesh(monitorCeilFlangeGeo, mats.darkAnodizedMetal);
       ceilFlange.rotation.x = Math.PI;
-      ceilFlange.position.set(rx, 1.70, 0);
+      ceilFlange.position.set(rx, 1.65, 0);
       monGroup.add(ceilFlange);
     }
     const monChassis = new THREE.Mesh(overheadShellGeo, mats.darkAnodizedMetal);
@@ -2713,6 +2838,10 @@ export function buildLanesAndBowlingGear(mats: BowlingAlleyMaterials): THREE.Gro
     const monTopTrim = new THREE.Mesh(createRoundedRectTopGeometry(2.18, 0.24, 0.03, 0.04), mats.brassAccent);
     monTopTrim.position.set(0, 0.515, 0);
     monGroup.add(monTopTrim);
+    // Sculpted Googie winged brass crown crest centered atop each overhead scoring monitor
+    const monCrest = new THREE.Mesh(createMonitorCrownCrestGeometry(), mats.brassAccent);
+    monCrest.position.set(0, 0.528, 0);
+    monGroup.add(monCrest);
     // Mid-century Googie finned brass cheek brackets flanking each overhead scoring monitor
     const monFinGeo = createGoogieMonitorFinGeometry();
     for (const fSide of [-1, 1]) {
@@ -2812,22 +2941,22 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   barArmrestMesh.castShadow = true;
   barArmrestMesh.name = 'Bar_PaddedArmrest';
   group.add(barArmrestMesh);
-  // North bar return with cove plinth, recessed walnut millwork bays & molded bullnose mahogany countertop
-  addBox(group, 2.8, 1.08, 0.72, -18.3, y0 + 0.54, 5.95, mats.walnutPanel, 'Bar_NorthReturn');
-  const northToeKick = new THREE.Mesh(createCoveToeKickGeometry(0.76, 0.115, 2.86), mats.darkAnodizedMetal);
+  // North bar return cleanly butt-jointed between Backbar_LowerCabinet (-19.225) and Bar_FrontCounterBody (-16.960)
+  addBox(group, 2.265, 1.08, 0.72, -18.0925, y0 + 0.54, 5.95, mats.walnutPanel, 'Bar_NorthReturn');
+  const northToeKick = new THREE.Mesh(createCoveToeKickGeometry(0.76, 0.115, 2.265), mats.darkAnodizedMetal);
   northToeKick.rotation.y = Math.PI / 2;
-  northToeKick.position.set(-18.3, y0 + 0.058, 5.95);
+  northToeKick.position.set(-18.0925, y0 + 0.058, 5.95);
   group.add(northToeKick);
-  const northBayGeo = createRecessedFrameGeometry(1.12, 0.68, 0.065, 0.036);
-  for (const nbx of [-18.95, -17.65]) {
+  const northBayGeo = createRecessedFrameGeometry(0.94, 0.68, 0.065, 0.036);
+  for (const nbx of [-18.62, -17.56]) {
     const nBay = new THREE.Mesh(northBayGeo, mats.cappingWood);
     nBay.rotation.y = Math.PI;
     nBay.position.set(nbx, y0 + 0.53, 5.585);
     group.add(nBay);
   }
-  const northReturnTop = new THREE.Mesh(createMoldedCounterTopGeometry(0.92, 0.082, 2.95), mats.barWoodLacquer);
+  const northReturnTop = new THREE.Mesh(createMoldedCounterTopGeometry(0.92, 0.082, 2.12), mats.barWoodLacquer);
   northReturnTop.rotation.y = Math.PI / 2;
-  northReturnTop.position.set(-18.3, y0 + 1.1, 5.95);
+  northReturnTop.position.set(-18.118, y0 + 1.1, 5.95);
   northReturnTop.castShadow = true;
   northReturnTop.receiveShadow = true;
   northReturnTop.name = 'Bar_NorthReturnTop';
@@ -2878,48 +3007,48 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   const bridgeCapGeo = createTurnedCollarGeometry(0.062, 0.015, 0.04);
   for (const rz of [-0.26, 0.26]) {
     const riser = new THREE.Mesh(draftRiserGeo, mats.chromeMetal);
-    riser.position.set(towerX, y0 + 1.14, towerZ + rz);
+    riser.position.set(towerX, y0 + 1.149, towerZ + rz);
     riser.castShadow = true;
     group.add(riser);
   }
   // Horizontal chrome T-bridge manifold + turned brass end-caps
   const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.74, 16), mats.chromeMetal);
   bridge.rotation.x = Math.PI / 2;
-  bridge.position.set(towerX, y0 + 1.50, towerZ);
+  bridge.position.set(towerX, y0 + 1.509, towerZ);
   group.add(bridge);
   for (const capSide of [-1, 1]) {
     const cap = new THREE.Mesh(bridgeCapGeo, mats.brassAccent);
     cap.rotation.x = capSide > 0 ? Math.PI / 2 : -Math.PI / 2;
-    cap.position.set(towerX, y0 + 1.50, towerZ + capSide * 0.37);
+    cap.position.set(towerX, y0 + 1.509, towerZ + capSide * 0.37);
     group.add(cap);
   }
-  // Beveled stainless drip tray with dark perforated grate
+  // Beveled stainless drip tray with dark perforated grate seated flush on bar top (y0 + 1.149)
   const dripTray = new THREE.Mesh(createRoundedRectTopGeometry(0.26, 0.84, 0.024, 0.03), mats.chromeMetal);
-  dripTray.position.set(towerX - 0.18, y0 + 1.152, towerZ);
+  dripTray.position.set(towerX - 0.18, y0 + 1.161, towerZ);
   group.add(dripTray);
   const dripGrate = new THREE.Mesh(createRoundedRectTopGeometry(0.21, 0.78, 0.028, 0.02), mats.darkAnodizedMetal);
-  dripGrate.position.set(towerX - 0.18, y0 + 1.155, towerZ);
+  dripGrate.position.set(towerX - 0.18, y0 + 1.164, towerZ);
   group.add(dripGrate);
   const tapMedallionGeo = createTapMedallionGeometry();
   for (let t = 0; t < 6; t++) {
     const tz = towerZ - 0.25 + t * 0.1;
     // Flanged chrome shank collar + curved gooseneck beer faucet
     const fCollar = new THREE.Mesh(faucetCollarGeo, mats.chromeMetal);
-    fCollar.position.set(towerX - 0.048, y0 + 1.50, tz);
+    fCollar.position.set(towerX - 0.048, y0 + 1.509, tz);
     group.add(fCollar);
     const faucet = new THREE.Mesh(beerFaucetGeo, mats.chromeMetal);
-    faucet.position.set(towerX - 0.03, y0 + 1.50, tz);
+    faucet.position.set(towerX - 0.03, y0 + 1.509, tz);
     group.add(faucet);
     // Turned tavern wood/brass/ceramic tap handle + crowned brass brewery medallion
     const handle = new THREE.Mesh(
       tapHandleGeo,
       t % 3 === 0 ? mats.cappingWood : t % 3 === 1 ? mats.brassAccent : mats.porcelainRed,
     );
-    handle.position.set(towerX - 0.095, y0 + 1.515, tz);
+    handle.position.set(towerX - 0.095, y0 + 1.524, tz);
     handle.rotation.z = 0.2;
     group.add(handle);
     const tapCrown = new THREE.Mesh(tapMedallionGeo, mats.brassAccent);
-    tapCrown.position.set(towerX - 0.138, y0 + 1.725, tz);
+    tapCrown.position.set(towerX - 0.138, y0 + 1.734, tz);
     tapCrown.rotation.z = 0.2;
     group.add(tapCrown);
   }
@@ -2990,50 +3119,68 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   const shakerGeo = createCocktailShakerGeometry();
   for (const bz of [7.9, 9.2, 12.1, 13.7]) {
     const coaster = new THREE.Mesh(barCoasterGeo, mats.brassAccent);
-    coaster.position.set(-16.32, y0 + 1.14, bz);
+    coaster.position.set(-16.32, y0 + 1.149, bz);
     coaster.name = `Bar_Coaster_${bz}`;
     group.add(coaster);
-    group.add(buildPintGlass(mats, -16.32, y0 + 1.145, bz, barPintGeo, barPintLiquidGeo, barPintFoamGeo));
+    group.add(buildPintGlass(mats, -16.32, y0 + 1.154, bz, barPintGeo, barPintLiquidGeo, barPintFoamGeo));
     const caddy = new THREE.Mesh(napkinGeo, mats.chromeMetal);
-    caddy.position.set(-16.46, y0 + 1.14, bz + 0.32);
+    caddy.position.set(-16.46, y0 + 1.149, bz + 0.32);
     caddy.castShadow = true;
     caddy.name = `Bar_NapkinCaddy_${bz}`;
     group.add(caddy);
   }
   const shaker = new THREE.Mesh(shakerGeo, mats.chromeMetal);
-  shaker.position.set(-16.72, y0 + 1.14, 11.8);
+  shaker.position.set(-16.72, y0 + 1.149, 11.8);
   shaker.castShadow = true;
   shaker.name = 'Bar_CocktailShaker';
   group.add(shaker);
+  // Sculpted mid-century chrome cocktail ice bucket & bale handle behind the bar beside the shaker
+  const iceBucketGroup = new THREE.Group();
+  iceBucketGroup.position.set(-16.74, y0 + 1.149, 12.16);
+  iceBucketGroup.name = 'Bar_CocktailIceBucket';
+  const iceBucketMesh = new THREE.Mesh(createIceBucketGeometry(), mats.chromeMetal);
+  iceBucketMesh.castShadow = true;
+  iceBucketGroup.add(iceBucketMesh);
+  iceBucketGroup.add(new THREE.Mesh(createIceBucketHandleGeometry(), mats.chromeMetal));
+  const iceRim = new THREE.Mesh(new THREE.TorusGeometry(0.097, 0.007, 8, 20), mats.brassAccent);
+  iceRim.rotation.x = Math.PI / 2;
+  iceRim.position.set(0, 0.184, 0);
+  iceBucketGroup.add(iceRim);
+  group.add(iceBucketGroup);
 
-  // Sculpted fluted amber-glass tavern votive candle lanterns & subtle pendant spotlight pools along the mahogany bar top
+  // Sculpted fluted amber-glass tavern votive candle lanterns & warm candlelight pools cleanly above the mahogany bar top (y0 + 1.149)
   const votiveCupGeo = createVotiveLanternGeometry();
   const votiveBaseGeo = createTurnedCollarGeometry(0.038, 0.028, 0.012);
   const votiveFlameGeo = new THREE.SphereGeometry(0.014, 10, 8);
+  const votivePoolGeo = new THREE.PlaneGeometry(0.38, 0.38);
+  votivePoolGeo.rotateX(-Math.PI / 2);
   for (const vz of [6.9, 10.05, 11.55, 14.65]) {
     const vBase = new THREE.Mesh(votiveBaseGeo, mats.brassAccent);
-    vBase.position.set(-16.38, y0 + 1.14, vz);
+    vBase.position.set(-16.38, y0 + 1.149, vz);
     group.add(vBase);
     const vCup = new THREE.Mesh(votiveCupGeo, mats.bottleAmber);
-    vCup.position.set(-16.38, y0 + 1.144, vz);
+    vCup.position.set(-16.38, y0 + 1.153, vz);
     vCup.name = `Bar_VotiveLantern_${vz}`;
     group.add(vCup);
     const vCore = new THREE.Mesh(votiveFlameGeo, mats.warmLampEmissive);
     vCore.scale.set(0.85, 1.35, 0.85);
-    vCore.position.set(-16.38, y0 + 1.192, vz);
+    vCore.position.set(-16.38, y0 + 1.201, vz);
     group.add(vCore);
+    const vPool = new THREE.Mesh(votivePoolGeo, mats.warmPoolGlowMat);
+    vPool.position.set(-16.38, y0 + 1.152, vz);
+    group.add(vPool);
   }
   const barPoolGeo = new THREE.PlaneGeometry(0.88, 0.88);
   barPoolGeo.rotateX(-Math.PI / 2);
   for (const pz of [8.5, 10.1, 11.7, 13.3]) {
     const bPool = new THREE.Mesh(barPoolGeo, mats.warmPoolGlowMat);
-    bPool.position.set(-16.45, y0 + 1.146, pz);
+    bPool.position.set(-16.45, y0 + 1.153, pz);
     group.add(bPool);
   }
 
   // Bartender stainless garnish tray with sculpted lime, orange & maraschino garnish mounds behind the bar
   const garnishCaddy = new THREE.Mesh(createGarnishCaddyGeometry(), mats.chromeMetal);
-  garnishCaddy.position.set(-16.76, y0 + 1.14, 11.35);
+  garnishCaddy.position.set(-16.76, y0 + 1.149, 11.35);
   garnishCaddy.castShadow = true;
   garnishCaddy.name = 'Bar_GarnishCaddy';
   group.add(garnishCaddy);
@@ -3044,7 +3191,7 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
     for (const [ox, oz] of [[-0.018, -0.014], [0.018, -0.008], [0.0, 0.018]]) {
       const fruit = new THREE.Mesh(garnishSphereGeo, garnishMats[gIdx]);
       fruit.scale.set(1.0, 0.72, 1.0);
-      fruit.position.set(-16.76 + ox, y0 + 1.212, gz + oz);
+      fruit.position.set(-16.76 + ox, y0 + 1.221, gz + oz);
       group.add(fruit);
     }
   }
@@ -3093,19 +3240,19 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
 
   const rackTurnbuckleGeo = createTurnbuckleGeometry();
   for (const rz of [9.15, 12.65]) {
-    const hangRod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.22, 10), mats.brassAccent);
-    hangRod.position.set(-16.48, y0 + 4.3, rz);
+    const hangRod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.16, 10), mats.brassAccent);
+    hangRod.position.set(-16.48, y0 + 4.26, rz);
     group.add(hangRod);
     const tb = new THREE.Mesh(rackTurnbuckleGeo, mats.brassAccent);
     tb.scale.setScalar(0.72);
-    tb.position.set(-16.48, y0 + 4.28, rz);
+    tb.position.set(-16.48, y0 + 4.26, rz);
     group.add(tb);
     const botFlange = new THREE.Mesh(rackBellFlangeGeo, mats.brassAccent);
     botFlange.position.set(-16.48, y0 + 3.685, rz);
     group.add(botFlange);
     const topFlange = new THREE.Mesh(rackBellFlangeGeo, mats.brassAccent);
     topFlange.rotation.x = Math.PI;
-    topFlange.position.set(-16.48, y0 + 4.90, rz);
+    topFlange.position.set(-16.48, y0 + 4.84, rz);
     group.add(topFlange);
   }
 
@@ -3132,9 +3279,9 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   backLowerTop.receiveShadow = true;
   backLowerTop.name = 'Backbar_LowerTop';
   group.add(backLowerTop);
-  // Working backbar counter craft: vintage chrome dual-spindle malt mixer & stacks of heavy-bottom crystal rocks glasses!
+  // Working backbar counter craft: vintage chrome dual-spindle malt mixer on open south backbar bay (clear of Shelf 0!) & crystal rocks glasses on front lip
   const maltMixer = new THREE.Group();
-  maltMixer.position.set(-19.46, y0 + 1.038, 8.35);
+  maltMixer.position.set(-19.46, y0 + 1.046, 15.56);
   maltMixer.name = 'Backbar_VintageMaltMixer';
   const mixerBody = new THREE.Mesh(createMaltMixerBodyGeometry(), mats.chromeMetal);
   mixerBody.castShadow = true;
@@ -3155,7 +3302,7 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   for (const clusterZ of [9.65, 12.15]) {
     for (let row = 0; row < 2; row++) {
       for (let col = 0; col < 4; col++) {
-        rDummy.position.set(-19.48 + row * 0.095, y0 + 1.038, clusterZ + col * 0.095);
+        rDummy.position.set(-19.35 + row * 0.088, y0 + 1.046, clusterZ + col * 0.095);
         rDummy.rotation.set(0, 0, 0);
         rDummy.scale.set(1, 1, 1);
         rDummy.updateMatrix();
@@ -3178,32 +3325,35 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   mirrorCrown.name = 'Backbar_MirrorCrown';
   group.add(mirrorCrown);
   const backPilasterGeo = createFlutedPilasterGeometry(0.10, 0.13, 1.70);
-  const mirrorGlobeGeo = new THREE.SphereGeometry(0.068, 14, 12);
+  const mirrorGlobeGeo = new THREE.SphereGeometry(0.064, 14, 12);
   const mirrorArmGeo = createTurnedCollarGeometry(0.032, 0.014, 0.09);
+  const pilasterCapGeo = createTurnedCollarGeometry(0.052, 0.018, 0.062);
   for (const pz of [6.5, 9.42, 12.38, 15.3]) {
     const bPil = new THREE.Mesh(backPilasterGeo, mats.cappingWood);
     bPil.position.set(-19.75, y0 + 1.86, pz);
     bPil.castShadow = true;
     bPil.name = `Backbar_MirrorPilaster_${pz}`;
     group.add(bPil);
-    // Art-Deco milk-glass & brass sconce globes crowning the outer smoked-mirror pilasters
-    if (pz === 6.5 || pz === 15.3) {
-      const mArm = new THREE.Mesh(mirrorArmGeo, mats.brassAccent);
-      mArm.rotation.z = -Math.PI / 2;
-      mArm.position.set(-19.68, y0 + 2.40, pz);
-      group.add(mArm);
-      const mGlobe = new THREE.Mesh(mirrorGlobeGeo, mats.warmLampEmissive);
-      mGlobe.position.set(-19.58, y0 + 2.46, pz);
-      mGlobe.name = `Backbar_MirrorGlobe_${pz}`;
-      group.add(mGlobe);
-    }
+    // Turned brass finial crowning every fluted pilaster & symmetrical Art-Deco milk-glass sconce quartet
+    const pCap = new THREE.Mesh(pilasterCapGeo, mats.brassAccent);
+    pCap.position.set(-19.73, y0 + 2.74, pz);
+    group.add(pCap);
+    const mArm = new THREE.Mesh(mirrorArmGeo, mats.brassAccent);
+    mArm.rotation.z = -Math.PI / 2;
+    mArm.position.set(-19.68, y0 + 2.46, pz);
+    group.add(mArm);
+    const mGlobe = new THREE.Mesh(mirrorGlobeGeo, mats.warmLampEmissive);
+    mGlobe.position.set(-19.58, y0 + 2.52, pz);
+    mGlobe.name = `Backbar_MirrorGlobe_${pz}`;
+    group.add(mGlobe);
   }
-  // 3 Illuminated Bullnose Liquor Shelves with warm cylindrical amber rail & cream cove diffuser lighting
+  // 3 Illuminated Bullnose Liquor Shelves with warm cylindrical amber rail, cream cove diffuser & backlit mirror glow wash
   const liquorShelfGeo = createMoldedCounterTopGeometry(0.34, 0.044, 8.8);
   const shelfLedGeo = new THREE.CylinderGeometry(0.012, 0.012, 8.6, 8);
   shelfLedGeo.rotateX(Math.PI / 2);
   const shelfGlowTubeGeo = new THREE.CylinderGeometry(0.007, 0.007, 8.55, 8);
   shelfGlowTubeGeo.rotateX(Math.PI / 2);
+  const shelfMirrorWashGeo = new THREE.PlaneGeometry(8.4, 0.38);
   for (let s = 0; s < 3; s++) {
     const sy = y0 + 1.25 + s * 0.44;
     const shelfMesh = new THREE.Mesh(liquorShelfGeo, mats.cappingWood);
@@ -3219,6 +3369,12 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
     shelfGlow.position.set(-19.65, sy + 0.026, 10.9);
     shelfGlow.name = `Backbar_ShelfWarmGlow_${s}`;
     group.add(shelfGlow);
+    // Warm amber uplight wash kissing the smoked tavern mirror behind each bottle tier so bottles gleam in silhouette
+    const mirrorWash = new THREE.Mesh(shelfMirrorWashGeo, mats.warmPoolGlowMat);
+    mirrorWash.rotation.y = Math.PI / 2;
+    mirrorWash.position.set(-19.752, sy + 0.21, 10.9);
+    mirrorWash.name = `Backbar_ShelfMirrorWash_${s}`;
+    group.add(mirrorWash);
   }
 
   // Sculpted Lathed Liquor Bottles — 3 Distinct Silhouettes + Tapered Foil-Neck Capsules!
@@ -3277,16 +3433,16 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   // Elevated cleanly above the hanging brass bar pendants for unobstructed tavern sightlines.
   const menuOuterFrame = new THREE.Mesh(createRecessedFrameGeometry(3.42, 1.54, 0.11, 0.11), mats.brassAccent);
   menuOuterFrame.rotation.y = Math.PI / 2;
-  menuOuterFrame.position.set(-19.74, y0 + 3.61, 10.9);
+  menuOuterFrame.position.set(-19.792, y0 + 3.61, 10.9);
   menuOuterFrame.name = 'Bar_MenuTrim';
   group.add(menuOuterFrame);
   const menuInnerFrame = new THREE.Mesh(createRecessedFrameGeometry(3.32, 1.44, 0.06, 0.13), mats.darkAnodizedMetal);
   menuInnerFrame.rotation.y = Math.PI / 2;
-  menuInnerFrame.position.set(-19.73, y0 + 3.61, 10.9);
+  menuInnerFrame.position.set(-19.782, y0 + 3.61, 10.9);
   menuInnerFrame.name = 'Bar_MenuFrame';
   group.add(menuInnerFrame);
   const menuFace = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.36), mats.barMenuBoardMat);
-  menuFace.position.set(-19.74, y0 + 3.61, 10.9);
+  menuFace.position.set(-19.792, y0 + 3.61, 10.9);
   menuFace.rotation.y = Math.PI / 2;
   group.add(menuFace);
 
@@ -3294,14 +3450,14 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   for (const [nIdx, nz] of [14.55, 7.25].entries()) {
     const sBox = new THREE.Mesh(neonShadowBoxGeo, mats.darkAnodizedMetal);
     sBox.rotation.y = Math.PI / 2;
-    sBox.position.set(-19.74, y0 + 3.51, nz);
+    sBox.position.set(-19.797, y0 + 3.51, nz);
     sBox.name = `Bar_NeonShadowBox_${nz}`;
     group.add(sBox);
     const neonBeer = new THREE.Mesh(
       new THREE.PlaneGeometry(1.74, 0.86),
       nIdx === 0 ? mats.neonBeerSignMat : mats.neonBeerSignMatB,
     );
-    neonBeer.position.set(-19.75, y0 + 3.51, nz);
+    neonBeer.position.set(-19.807, y0 + 3.51, nz);
     neonBeer.rotation.y = Math.PI / 2;
     group.add(neonBeer);
   }
@@ -3316,10 +3472,10 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
   for (const pz of [8.5, 10.1, 11.7, 13.3]) {
     const canopy = new THREE.Mesh(canopyGeo, mats.darkAnodizedMetal);
     canopy.rotation.x = Math.PI;
-    canopy.position.set(-16.5, y0 + 4.88, pz);
+    canopy.position.set(-16.5, y0 + 4.84, pz);
     group.add(canopy);
-    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 2.48, 8), mats.darkAnodizedMetal);
-    cord.position.set(-16.5, y0 + 3.63, pz);
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 2.44, 8), mats.darkAnodizedMetal);
+    cord.position.set(-16.5, y0 + 3.61, pz);
     group.add(cord);
     const socket = new THREE.Mesh(socketGeo, mats.brassAccent);
     socket.position.set(-16.5, y0 + 2.38, pz);
@@ -3351,7 +3507,7 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
     const bz = -5.4 + b * 3.6;
     for (const dir of [-1, 1]) {
       const bench = new THREE.Mesh(boothBenchGeo, mats.vinylOxblood);
-      bench.position.set(-18.75, y0, bz + dir * 0.94);
+      bench.position.set(-18.75, y0 + 0.014, bz + dir * 0.94);
       if (dir < 0) bench.rotation.y = Math.PI;
       bench.castShadow = true;
       bench.receiveShadow = true;
@@ -3361,14 +3517,14 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
       // 5 vertical channel-tufted upholstery bolsters across each booth backrest
       for (let ch = 0; ch < 5; ch++) {
         const pleat = new THREE.Mesh(boothPleatGeo, mats.vinylOxblood);
-        pleat.position.set(-19.41 + ch * 0.33, y0 + 0.77, bz + dir * 1.09);
+        pleat.position.set(-19.41 + ch * 0.33, y0 + 0.784, bz + dir * 1.09);
         pleat.scale.set(2.15, 1, 0.45);
         group.add(pleat);
       }
 
       // Sculpted contoured walnut aisle end-cap panel
       const endCap = new THREE.Mesh(boothEndCapGeo, mats.cappingWood);
-      endCap.position.set(-17.87, y0, bz + dir * 0.94);
+      endCap.position.set(-17.87, y0 + 0.014, bz + dir * 0.94);
       if (dir < 0) endCap.rotation.y = Math.PI;
       endCap.castShadow = true;
       endCap.name = `LoungeBooth_EndCap_${b}_${dir}`;
@@ -3386,26 +3542,26 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
     dTblPed.position.set(-18.75, y0, bz);
     dTblPed.castShadow = true;
     group.add(dTblPed);
-    // Lathe-turned diner squeeze bottles (ketchup + mustard) + fluted amber votive candle lantern & warm booth wall-washer!
+    // Lathe-turned diner squeeze bottles (ketchup + mustard) + fluted amber votive candle lantern & warm booth wall-washer seated flush on tabletop!
     const ketchup = new THREE.Mesh(squeezeBottleGeo, mats.porcelainRed);
-    ketchup.position.set(-19.25, y0 + 0.77, bz - 0.12);
+    ketchup.position.set(-19.25, y0 + 0.777, bz - 0.12);
     group.add(ketchup);
     const mustard = new THREE.Mesh(squeezeBottleGeo, mats.parkingStripeYellow);
-    mustard.position.set(-19.25, y0 + 0.77, bz + 0.04);
+    mustard.position.set(-19.25, y0 + 0.777, bz + 0.04);
     group.add(mustard);
     const boothVBase = new THREE.Mesh(votiveBaseGeo, mats.brassAccent);
-    boothVBase.position.set(-19.22, y0 + 0.768, bz + 0.22);
+    boothVBase.position.set(-19.22, y0 + 0.777, bz + 0.22);
     group.add(boothVBase);
     const boothVCup = new THREE.Mesh(votiveCupGeo, mats.bottleAmber);
-    boothVCup.position.set(-19.22, y0 + 0.772, bz + 0.22);
+    boothVCup.position.set(-19.22, y0 + 0.781, bz + 0.22);
     group.add(boothVCup);
     const boothVCore = new THREE.Mesh(votiveFlameGeo, mats.warmLampEmissive);
     boothVCore.scale.set(0.85, 1.35, 0.85);
-    boothVCore.position.set(-19.22, y0 + 0.818, bz + 0.22);
+    boothVCore.position.set(-19.22, y0 + 0.827, bz + 0.22);
     group.add(boothVCore);
     const boothTblGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.62), mats.warmPoolGlowMat);
     boothTblGlow.rotation.x = -Math.PI / 2;
-    boothTblGlow.position.set(-18.92, y0 + 0.772, bz);
+    boothTblGlow.position.set(-18.92, y0 + 0.780, bz);
     group.add(boothTblGlow);
     // Petite diner-booth warm wall-washer glow above each Formica table (clear below TVs & posters)
     const boothWallWash = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.05), mats.sconceWashMat);
@@ -3414,35 +3570,35 @@ export function buildDetroitBarAndLounge(mats: BowlingAlleyMaterials): THREE.Gro
     group.add(boothWallWash);
   }
 
-  // Live Detroit Sports Flat-Screen TVs in Beveled Recessed Bezels above the Diner Booths & Bar Corner!
+  // Live Detroit Sports Flat-Screen TVs flush against West brick wall (-19.86) above the Diner Booths & Bar Corner!
   const tvBezelGeo = createRecessedFrameGeometry(1.84, 1.08, 0.075, 0.085);
   for (const [tvIdx, tvZ] of [-1.8, 3.4].entries()) {
     const tvFrame = new THREE.Mesh(tvBezelGeo, mats.darkAnodizedMetal);
     tvFrame.rotation.y = Math.PI / 2;
-    tvFrame.position.set(-19.74, y0 + 2.75, tvZ);
+    tvFrame.position.set(-19.805, y0 + 2.75, tvZ);
     tvFrame.name = `Bar_SportsTVFrame_${tvZ}`;
     group.add(tvFrame);
     const tvFace = new THREE.Mesh(
       new THREE.PlaneGeometry(1.7, 0.96),
       tvIdx === 0 ? mats.sportsTvMat : mats.sportsTvMatB,
     );
-    tvFace.position.set(-19.75, y0 + 2.75, tvZ);
+    tvFace.position.set(-19.815, y0 + 2.75, tvZ);
     tvFace.rotation.y = Math.PI / 2;
     group.add(tvFace);
   }
-  // Framed Vintage Detroit Bowling Posters in Mitered Beveled Walnut Frames along the West dark brick wall
+  // Framed Vintage Detroit Bowling Posters flush against West dark brick wall (-19.86)
   const posterFrameGeo = createRecessedFrameGeometry(0.88, 1.24, 0.065, 0.055);
   for (const [pIdx, pz] of [-5.4, 0.8].entries()) {
     const pFrame = new THREE.Mesh(posterFrameGeo, mats.cappingWood);
     pFrame.rotation.y = Math.PI / 2;
-    pFrame.position.set(-19.77, y0 + 2.55, pz);
+    pFrame.position.set(-19.819, y0 + 2.55, pz);
     pFrame.name = `WestPoster_Frame_${pz}`;
     group.add(pFrame);
     const poster = new THREE.Mesh(
       new THREE.PlaneGeometry(0.76, 1.12),
       pIdx % 2 === 0 ? mats.vintagePosterMat : mats.vintagePosterMatB,
     );
-    poster.position.set(-19.78, y0 + 2.55, pz);
+    poster.position.set(-19.829, y0 + 2.55, pz);
     poster.rotation.y = Math.PI / 2;
     group.add(poster);
   }
@@ -3539,37 +3695,37 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   deskChromeEdge.position.set(9.6, y0 + 1.075, 15.6);
   deskChromeEdge.name = 'FrontDesk_ChromeEdge';
   group.add(deskChromeEdge);
-  // Return counter wing with cove plinth, recessed walnut millwork bays, bullnose rounded-corner Formica top & ribbed chrome edge
-  addBox(group, 0.95, 1.06, 3.8, 5.65, y0 + 0.53, 17.4, mats.walnutPanel, 'FrontDesk_WestReturn');
-  const westToeKick = new THREE.Mesh(createCoveToeKickGeometry(1.0, 0.12, 3.86), mats.darkAnodizedMetal);
-  westToeKick.position.set(5.65, y0 + 0.06, 17.4);
+  // Return counter wing cleanly butt-jointed behind FrontDesk_MainCounter (z = 16.075..19.300) with zero coplanar overlap
+  addBox(group, 0.95, 1.06, 3.225, 5.675, y0 + 0.53, 17.6875, mats.walnutPanel, 'FrontDesk_WestReturn');
+  const westToeKick = new THREE.Mesh(createCoveToeKickGeometry(1.0, 0.12, 3.255), mats.darkAnodizedMetal);
+  westToeKick.position.set(5.675, y0 + 0.06, 17.6875);
   westToeKick.name = 'FrontDesk_WestToeKick';
   group.add(westToeKick);
-  const westRetBayGeo = createRecessedFrameGeometry(1.38, 0.66, 0.065, 0.036);
-  for (const wbz of [16.55, 18.25]) {
+  const westRetBayGeo = createRecessedFrameGeometry(1.22, 0.66, 0.065, 0.036);
+  for (const wbz of [16.88, 18.48]) {
     const wBay = new THREE.Mesh(westRetBayGeo, mats.cappingWood);
     wBay.rotation.y = -Math.PI / 2;
-    wBay.position.set(5.165, y0 + 0.52, wbz);
+    wBay.position.set(5.195, y0 + 0.52, wbz);
     group.add(wBay);
   }
-  const westRetTop = new THREE.Mesh(createRoundedRectTopGeometry(1.12, 3.95, 0.075, 0.06), mats.formicaCounter);
-  westRetTop.position.set(5.65, y0 + 1.08, 17.4);
+  const westRetTop = new THREE.Mesh(createRoundedRectTopGeometry(1.12, 3.18, 0.075, 0.06), mats.formicaCounter);
+  westRetTop.position.set(5.64, y0 + 1.08, 17.785);
   westRetTop.castShadow = true;
   westRetTop.receiveShadow = true;
   westRetTop.name = 'FrontDesk_WestReturnTop';
   group.add(westRetTop);
-  const westRetEdge = new THREE.Mesh(createRoundedRectTopGeometry(1.16, 3.99, 0.036, 0.065), mats.chromeMetal);
-  westRetEdge.position.set(5.65, y0 + 1.075, 17.4);
+  const westRetEdge = new THREE.Mesh(createRoundedRectTopGeometry(1.16, 3.16, 0.036, 0.065), mats.chromeMetal);
+  westRetEdge.position.set(5.64, y0 + 1.075, 17.795);
   westRetEdge.name = 'FrontDesk_WestChromeEdge';
   group.add(westRetEdge);
 
-  // Foreground right-return check-in vignette: freshly returned rental shoes, shoe-sanitizer spray can & league lane clipboard!
+  // Foreground right-return check-in vignette seated flush on WestReturnTop (y0 + 1.129)
   const retShoeGeo = createBowlingShoeGeometry();
   const retSoleGeo = createShoeSoleGeometry();
   const retStripeGeo = createShoeVampStripeGeometry();
   for (const [sOffX, sOffZ, sYaw] of [[-0.07, 0.0, 0.42], [0.06, 0.08, 0.25]] as Array<[number, number, number]>) {
     const rShoe = new THREE.Group();
-    rShoe.position.set(5.58 + sOffX, y0 + 1.122, 16.58 + sOffZ);
+    rShoe.position.set(5.58 + sOffX, y0 + 1.135, 16.58 + sOffZ);
     rShoe.rotation.y = sYaw;
     rShoe.add(new THREE.Mesh(retShoeGeo, mats.shoeRedBlue));
     rShoe.add(new THREE.Mesh(retSoleGeo, mats.beerFoamMat));
@@ -3577,25 +3733,25 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     group.add(rShoe);
   }
   const sprayCan = new THREE.Mesh(createSprayCanGeometry(), mats.porcelainTeal);
-  sprayCan.position.set(5.76, y0 + 1.122, 16.96);
+  sprayCan.position.set(5.76, y0 + 1.129, 16.96);
   sprayCan.castShadow = true;
   sprayCan.name = 'FrontDesk_ShoeSanitizerSpray';
   group.add(sprayCan);
   const sprayCap = new THREE.Mesh(createTurnedCollarGeometry(0.022, 0.018, 0.028), mats.chromeMetal);
-  sprayCap.position.set(5.76, y0 + 1.335, 16.96);
+  sprayCap.position.set(5.76, y0 + 1.342, 16.96);
   group.add(sprayCap);
 
   const clipboard = new THREE.Group();
-  clipboard.position.set(5.56, y0 + 1.124, 17.48);
+  clipboard.position.set(5.56, y0 + 1.146, 17.48);
   clipboard.rotation.y = 0.26;
   clipboard.name = 'FrontDesk_LeagueClipboard';
   clipboard.add(new THREE.Mesh(createRoundedRectTopGeometry(0.24, 0.34, 0.010, 0.012), mats.cappingWood));
   const clipSheet = new THREE.Mesh(new THREE.PlaneGeometry(0.20, 0.28), mats.rateTentCardMat);
   clipSheet.rotation.x = -Math.PI / 2;
-  clipSheet.position.set(0, 0.007, 0.01);
+  clipSheet.position.set(0, 0.018, 0.01);
   clipboard.add(clipSheet);
   const clipClamp = new THREE.Mesh(createRoundedRectTopGeometry(0.095, 0.036, 0.016, 0.006), mats.brassAccent);
-  clipClamp.position.set(0, 0.011, -0.145);
+  clipClamp.position.set(0, 0.022, -0.145);
   clipboard.add(clipClamp);
   group.add(clipboard);
 
@@ -3616,18 +3772,18 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   const deskRodFlangeGeo = createTurnedCollarGeometry(0.068, 0.025, 0.045);
   const deskTurnbuckleGeo = createTurnbuckleGeometry();
   for (const rx of [6.0, 9.6, 13.2]) {
-    const sRod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.05, 10), mats.darkAnodizedMetal);
-    sRod.position.set(rx, y0 + 4.44, 15.8);
+    const sRod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.86, 10), mats.darkAnodizedMetal);
+    sRod.position.set(rx, y0 + 4.41, 15.8);
     group.add(sRod);
     const sTb = new THREE.Mesh(deskTurnbuckleGeo, mats.brassAccent);
-    sTb.position.set(rx, y0 + 4.44, 15.8);
+    sTb.position.set(rx, y0 + 4.41, 15.8);
     group.add(sTb);
     const sFlange = new THREE.Mesh(deskRodFlangeGeo, mats.brassAccent);
     sFlange.position.set(rx, y0 + 3.97, 15.8);
     group.add(sFlange);
     const sCeilFlange = new THREE.Mesh(deskRodFlangeGeo, mats.darkAnodizedMetal);
     sCeilFlange.rotation.x = Math.PI;
-    sCeilFlange.position.set(rx, y0 + 4.92, 15.8);
+    sCeilFlange.position.set(rx, y0 + 4.84, 15.8);
     group.add(sCeilFlange);
   }
   const deskSign = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 0.84), mats.shoeDeskSignMat);
@@ -3661,43 +3817,43 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   const rateCardGeo = new THREE.PlaneGeometry(0.155, 0.115);
   for (const [tIdx, mx] of [7.8, 11.4].entries()) {
     const stand = new THREE.Mesh(posStandGeo, mats.darkAnodizedMetal);
-    stand.position.set(mx, y0 + 1.122, 15.69);
+    stand.position.set(mx, y0 + 1.129, 15.69);
     stand.castShadow = true;
     stand.name = `DeskPOS_Stand_${mx}`;
     group.add(stand);
 
     const terminal = new THREE.Mesh(posBodyGeo, mats.darkAnodizedMetal);
-    terminal.position.set(mx, y0 + 1.40, 15.66);
+    terminal.position.set(mx, y0 + 1.407, 15.66);
     terminal.castShadow = true;
     terminal.name = `DeskPOS_Frame_${mx}`;
     group.add(terminal);
 
     const topTrim = new THREE.Mesh(createRoundedRectTopGeometry(0.55, 0.065, 0.018, 0.012), mats.chromeMetal);
-    topTrim.position.set(mx, y0 + 1.605, 15.655);
+    topTrim.position.set(mx, y0 + 1.612, 15.655);
     group.add(topTrim);
 
     const posBezel = new THREE.Mesh(posBezelGeo, mats.chromeMetal);
-    posBezel.position.set(mx, y0 + 1.40, 15.616);
+    posBezel.position.set(mx, y0 + 1.407, 15.616);
     posBezel.rotation.y = Math.PI;
     posBezel.rotation.x = 0.04;
     group.add(posBezel);
 
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.47, 0.29), mats.deskPosScreenMat);
-    scr.position.set(mx, y0 + 1.40, 15.610);
+    scr.position.set(mx, y0 + 1.407, 15.610);
     scr.rotation.y = Math.PI;
     scr.rotation.x = 0.04;
     group.add(scr);
 
-    // Beveled oxblood leather desk blotter pad directly in front of each check-in station
+    // Beveled oxblood leather desk blotter pad resting flush on FrontDesk_FormicaTop (y0 + 1.129)
     const blotter = new THREE.Mesh(blotterGeo, mats.vinylOxblood);
-    blotter.position.set(mx, y0 + 1.126, 15.34);
+    blotter.position.set(mx, y0 + 1.142, 15.34);
     blotter.receiveShadow = true;
     blotter.name = `FrontDesk_Blotter_${mx}`;
     group.add(blotter);
 
     // Angled brass tabletop lane-rate tent sign beside each POS terminal
     const tentGroup = new THREE.Group();
-    tentGroup.position.set(mx + 0.85, y0 + 1.122, 15.42);
+    tentGroup.position.set(mx + 0.85, y0 + 1.129, 15.42);
     tentGroup.rotation.y = tIdx === 0 ? -0.22 : 0.22;
     tentGroup.name = `FrontDesk_RateTent_${mx}`;
     const tentFrame = new THREE.Mesh(rateTentGeo, mats.brassAccent);
@@ -3711,7 +3867,7 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     group.add(tentGroup);
   }
 
-  // Pair of Sculpted Mid-Century Brass Gooseneck Banker Desk Lamps flanking the Front Desk check-in bays + warm desk pools
+  // Pair of Sculpted Mid-Century Brass Gooseneck Banker Desk Lamps seated flush at y0 + 1.129 + warm desk pools cleanly above countertop
   const deskLampBaseGeo = createTurnedCollarGeometry(0.088, 0.022, 0.036);
   const deskLampStemGeo = createGooseneckStemGeometry();
   const deskLampShadeGeo = createDeskLampShadeGeometry();
@@ -3720,7 +3876,7 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   deskLampPoolGeo.rotateX(-Math.PI / 2);
   for (const [lIdx, lx] of [6.25, 12.95].entries()) {
     const lamp = new THREE.Group();
-    lamp.position.set(lx, y0 + 1.122, 15.72);
+    lamp.position.set(lx, y0 + 1.129, 15.72);
     lamp.rotation.y = lIdx === 0 ? 0.24 : -0.24;
     lamp.name = `FrontDesk_BankerLamp_${lx}`;
     const base = new THREE.Mesh(deskLampBaseGeo, mats.brassAccent);
@@ -3742,14 +3898,14 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     lBulb.position.set(0, 0.348, -0.145);
     lamp.add(lBulb);
     const lPool = new THREE.Mesh(deskLampPoolGeo, mats.warmPoolGlowMat);
-    lPool.position.set(0, 0.006, -0.18);
+    lPool.position.set(0, 0.005, -0.18);
     lamp.add(lPool);
     group.add(lamp);
   }
 
-  // Sculpted Chrome Brannock Shoe-Sizer, Vintage Brass Service Bell, Fountain Pen Stand & Bowling-Ball Sizing Cradle
+  // Sculpted Chrome Brannock Shoe-Sizer, Vintage Brass Service Bell, Fountain Pen Stand & Bowling-Ball Sizing Cradle seated flush at y0 + 1.129
   const brannock = new THREE.Group();
-  brannock.position.set(9.55, y0 + 1.122, 15.38);
+  brannock.position.set(9.55, y0 + 1.129, 15.38);
   brannock.rotation.y = 0.28;
   brannock.name = 'FrontDesk_BrannockShoeSizer';
   const brannockPlate = new THREE.Mesh(createBrannockSizerGeometry(), mats.chromeMetal);
@@ -3764,7 +3920,7 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   group.add(brannock);
 
   const serviceBell = new THREE.Group();
-  serviceBell.position.set(9.12, y0 + 1.122, 15.36);
+  serviceBell.position.set(9.12, y0 + 1.129, 15.36);
   serviceBell.name = 'FrontDesk_ServiceBell';
   serviceBell.add(new THREE.Mesh(createTurnedCollarGeometry(0.058, 0.050, 0.012), mats.darkAnodizedMetal));
   const bellDome = new THREE.Mesh(createServiceBellDomeGeometry(), mats.brassAccent);
@@ -3773,7 +3929,7 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   group.add(serviceBell);
 
   const penStand = new THREE.Group();
-  penStand.position.set(10.30, y0 + 1.122, 15.46);
+  penStand.position.set(10.30, y0 + 1.129, 15.46);
   penStand.name = 'FrontDesk_PenStand';
   penStand.add(new THREE.Mesh(createTurnedCollarGeometry(0.044, 0.016, 0.018), mats.cappingWood));
   const penSocket = new THREE.Mesh(createTurnedCollarGeometry(0.012, 0.007, 0.024), mats.brassAccent);
@@ -3786,18 +3942,37 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   group.add(penStand);
 
   const ballSizerCup = new THREE.Mesh(createTurnedCollarGeometry(0.095, 0.068, 0.042), mats.cappingWood);
-  ballSizerCup.position.set(9.96, y0 + 1.122, 15.44);
+  ballSizerCup.position.set(9.96, y0 + 1.129, 15.44);
   ballSizerCup.name = 'FrontDesk_BallSizingCradle';
   group.add(ballSizerCup);
   const ballSizerRim = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.007, 8, 20), mats.brassAccent);
   ballSizerRim.rotation.x = Math.PI / 2;
-  ballSizerRim.position.set(9.96, y0 + 1.164, 15.44);
+  ballSizerRim.position.set(9.96, y0 + 1.171, 15.44);
   group.add(ballSizerRim);
 
   const deskAo = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 1.8), mats.aoCircleMat);
   deskAo.rotation.x = -Math.PI / 2;
   deskAo.position.set(9.6, y0 + 0.012, 15.5);
   group.add(deskAo);
+
+  // Grounded Plush Crimson Woven Counter Runner Mat framed in Visible Charcoal Border & Mitered Brushed-Brass Trim flush on y0
+  const runnerMatBody = new THREE.Mesh(createRoundedRectTopGeometry(7.55, 1.14, 0.014, 0.04), mats.crimsonVelvetMat);
+  runnerMatBody.scale.set(1, 0.35, 1);
+  runnerMatBody.position.set(9.75, y0 + 0.007, 14.22);
+  runnerMatBody.receiveShadow = true;
+  runnerMatBody.name = 'FrontDesk_CounterRunnerMat';
+  group.add(runnerMatBody);
+  const runnerInnerBorder = new THREE.Mesh(createRecessedFrameGeometry(7.32, 0.92, 0.045, 0.016), mats.tireRubber);
+  runnerInnerBorder.rotation.x = -Math.PI / 2;
+  runnerInnerBorder.scale.set(1, 1, 0.4);
+  runnerInnerBorder.position.set(9.75, y0 + 0.011, 14.22);
+  group.add(runnerInnerBorder);
+  const runnerBrassFrame = new THREE.Mesh(createRecessedFrameGeometry(7.66, 1.24, 0.055, 0.018), mats.brassAccent);
+  runnerBrassFrame.rotation.x = -Math.PI / 2;
+  runnerBrassFrame.scale.set(1, 1, 0.45);
+  runnerBrassFrame.position.set(9.75, y0 + 0.011, 14.22);
+  runnerBrassFrame.name = 'FrontDesk_CounterRunnerBrassTrim';
+  group.add(runnerBrassFrame);
 
   // Pro Shop Sculpted Vitrine Display Counter beside the front desk (x = 16.4, z = 15.6) with cove plinth, recessed walnut bays & beveled glass panes
   const proKick = new THREE.Mesh(createCoveToeKickGeometry(0.92, 0.095, 2.78), mats.darkAnodizedMetal);
@@ -3826,6 +4001,11 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   proVelvet.receiveShadow = true;
   proVelvet.name = 'ProShop_VelvetDeck';
   group.add(proVelvet);
+  // Warm interior vitrine downlight spotlight cleanly above crimson velvet deck (y0 + 0.589)
+  const proVelvetGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 0.72), mats.warmPoolGlowMat);
+  proVelvetGlow.rotation.x = -Math.PI / 2;
+  proVelvetGlow.position.set(16.4, y0 + 0.592, 15.6);
+  group.add(proVelvetGlow);
   // 4 Separate beveled tempered showcase glass panes (replaces solid BoxGeometry block!)
   const proLongGlassGeo = createRoundedRectTopGeometry(2.76, 0.50, 0.014, 0.01);
   proLongGlassGeo.rotateX(Math.PI / 2);
@@ -3859,26 +4039,31 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     mullion.name = `ProShop_Corner_${cx}_${cz}`;
     group.add(mullion);
   }
-  // 4 Pro-Grade Showcase 3-Hole Bowling Balls on Sculpted Turned Chrome Cupped Pedestals inside the Pro Shop Vitrine
+  // 4 Pro-Grade Showcase 3-Hole Bowling Balls on Sculpted Turned Chrome Cupped Pedestals + Brushed-Brass Weight Spec Easels flush at y0 + 0.589
   const proBallGeo = new THREE.SphereGeometry(0.109, 22, 16);
   const rackFingerGeo = new THREE.CylinderGeometry(0.011, 0.0095, 0.005, 10);
   const rackThumbGeo = new THREE.CylinderGeometry(0.0135, 0.0115, 0.005, 10);
   const proMats = [mats.ballRedPearl, mats.ballPurpleGold, mats.ballEmerald, mats.ballOrangeNeon];
   const proPedGeo = createBallDisplayPedestalGeometry();
   const cradleRingGeo = new THREE.TorusGeometry(0.068, 0.01, 8, 18);
+  const proEaselGeo = createMiniEaselGeometry();
   for (let pb = 0; pb < 4; pb++) {
     const pbx = 15.45 + pb * 0.62;
     const ped = new THREE.Mesh(proPedGeo, mats.chromeMetal);
-    ped.position.set(pbx, y0 + 0.578, 15.6);
+    ped.position.set(pbx, y0 + 0.589, 15.6);
     group.add(ped);
     const cradle = new THREE.Mesh(cradleRingGeo, mats.brassAccent);
     cradle.rotation.x = Math.PI / 2;
-    cradle.position.set(pbx, y0 + 0.722, 15.6);
+    cradle.position.set(pbx, y0 + 0.733, 15.6);
     group.add(cradle);
     const ball = createBowlingBallGroup(proBallGeo, proMats[pb], rackFingerGeo, rackThumbGeo, mats.gutterDark);
-    ball.position.set(pbx, y0 + 0.81, 15.6);
+    ball.position.set(pbx, y0 + 0.821, 15.6);
     ball.rotation.set(0.32, pb * 1.1, 0.18);
     group.add(ball);
+    const easel = new THREE.Mesh(proEaselGeo, mats.brassAccent);
+    easel.position.set(pbx, y0 + 0.589, 15.32);
+    easel.name = `ProShop_BallEasel_${pb}`;
+    group.add(easel);
   }
   // Glowing Red EXIT Sign in Beveled Die-Cast Recessed Frame above the East Lobby corridor
   const exitFrame = new THREE.Mesh(createRecessedFrameGeometry(0.54, 0.28, 0.04, 0.075), mats.darkAnodizedMetal);
@@ -3890,26 +4075,26 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   exitFace.rotation.y = Math.PI;
   group.add(exitFace);
 
-  // Backlit Brass-and-Walnut "PRO SHOP · CUSTOM BALL DRILLING" Wall Sign & 3-Ball Display Shelf on East Brick Pier behind Pro Shop
+  // Backlit Brass-and-Walnut "PRO SHOP · CUSTOM BALL DRILLING" Wall Sign & 3-Ball Display Shelf flush against East Brick Pier (X = +19.86)
   const proSignOuter = new THREE.Mesh(createRecessedFrameGeometry(2.38, 0.92, 0.085, 0.085), mats.brassAccent);
   proSignOuter.rotation.y = -Math.PI / 2;
-  proSignOuter.position.set(19.76, y0 + 2.58, 17.85);
+  proSignOuter.position.set(19.805, y0 + 2.58, 17.85);
   proSignOuter.name = 'ProShop_WallSignFrame';
   group.add(proSignOuter);
   const proSignFace = new THREE.Mesh(new THREE.PlaneGeometry(2.22, 0.78), mats.proShopSignMat);
   proSignFace.rotation.y = -Math.PI / 2;
-  proSignFace.position.set(19.75, y0 + 2.58, 17.85);
+  proSignFace.position.set(19.795, y0 + 2.58, 17.85);
   group.add(proSignFace);
   const proWallShelf = new THREE.Mesh(createMoldedCounterTopGeometry(0.32, 0.044, 1.92), mats.cappingWood);
-  proWallShelf.position.set(19.64, y0 + 1.66, 17.85);
+  proWallShelf.position.set(19.692, y0 + 1.66, 17.85);
   proWallShelf.castShadow = true;
   proWallShelf.name = 'ProShop_WallBallShelf';
   group.add(proWallShelf);
-  // Sculpted S-scroll walnut shelf corbel brackets anchoring the 3-ball shelf into the East brick pier
+  // Sculpted S-scroll walnut shelf corbel brackets anchoring the 3-ball shelf flush into the East brick pier
   const proCorbelGeo = createShelfCorbelGeometry();
   for (const cbz of [17.12, 17.85, 18.58]) {
     const corbel = new THREE.Mesh(proCorbelGeo, mats.cappingWood);
-    corbel.position.set(19.80, y0 + 1.64, cbz);
+    corbel.position.set(19.852, y0 + 1.64, cbz);
     corbel.castShadow = true;
     group.add(corbel);
   }
@@ -3918,10 +4103,10 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     const sbz = 17.25 + sb * 0.60;
     const sCradle = new THREE.Mesh(cradleRingGeo, mats.brassAccent);
     sCradle.rotation.x = Math.PI / 2;
-    sCradle.position.set(19.62, y0 + 1.69, sbz);
+    sCradle.position.set(19.672, y0 + 1.69, sbz);
     group.add(sCradle);
     const sBall = createBowlingBallGroup(proBallGeo, proShelfMats[sb], rackFingerGeo, rackThumbGeo, mats.gutterDark);
-    sBall.position.set(19.62, y0 + 1.792, sbz);
+    sBall.position.set(19.672, y0 + 1.792, sbz);
     sBall.rotation.set(0.28, -Math.PI / 2 + sb * 0.45, 0.14);
     group.add(sBall);
   }
@@ -3940,6 +4125,7 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   const galleryBulbGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.38, 8);
   galleryBulbGeo.rotateZ(Math.PI / 2);
   const galleryFlangeGeo = createTurnedCollarGeometry(0.036, 0.012, 0.025);
+  const galleryWashGeo = new THREE.PlaneGeometry(1.95, 1.05);
   for (const glx of [7.6, 9.85, 12.15, 14.4]) {
     const gLight = new THREE.Group();
     gLight.position.set(glx, y0 + 2.79, 18.58);
@@ -3956,6 +4142,11 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     gBulb.position.set(0, -0.035, -0.30);
     gLight.add(gBulb);
     group.add(gLight);
+    // Warm golden gallery-lamp down-wash softly bathing the upper rental shoe cubbies
+    const gWash = new THREE.Mesh(galleryWashGeo, mats.warmPoolGlowMat);
+    gWash.rotation.y = Math.PI;
+    gWash.position.set(glx, y0 + 2.25, 18.615);
+    group.add(gWash);
   }
   const shoeWashTube = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 8.2, 8), mats.warmLampEmissive);
   shoeWashTube.rotation.z = Math.PI / 2;
@@ -4128,7 +4319,7 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   for (let a = 0; a < 5; a++) {
     const az = -3.6 + a * 1.45;
     const cab = new THREE.Group();
-    cab.position.set(19.15, y0, az);
+    cab.position.set(19.15, y0 + 0.01, az);
     cab.rotation.y = -Math.PI / 2;
     cab.name = `ArcadeCabinet_${a + 1}`;
     const bodyMat = cabColors[a % cabColors.length];
@@ -4207,7 +4398,7 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
       a % 2 === 0 ? mats.arcadeGlowCyanMat : mats.arcadeGlowAmberMat,
     );
     floorGlow.rotation.x = -Math.PI / 2;
-    floorGlow.position.set(0, 0.015, 0.85);
+    floorGlow.position.set(0, 0.005, 0.85);
     cab.add(floorGlow);
     group.add(cab);
   }
@@ -4359,16 +4550,16 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     group.add(pin);
   }
 
-  // Wall-Mounted Sculpted Scalloped-Top Walnut Pool Cue Rack (6 notched cue rests + seamless lathe-turned cues!)
+  // Wall-Mounted Sculpted Scalloped-Top Walnut Pool Cue Rack flush on East Brick Wall (X = +19.86)
   const cueRackBoard = new THREE.Mesh(createCueRackBackboardGeometry(), mats.cappingWood);
-  cueRackBoard.position.set(19.8, y0 + 1.75, 7.15);
+  cueRackBoard.position.set(19.825, y0 + 1.75, 7.15);
   cueRackBoard.castShadow = true;
   cueRackBoard.name = 'PoolCueRack_Board';
   group.add(cueRackBoard);
 
-  // Iconic 1954 Mid-Century Atomic Starburst Brass & Walnut Billiard Hall Wall Clock above the Pool Cue Rack!
+  // Iconic 1954 Mid-Century Atomic Starburst Brass & Walnut Billiard Hall Wall Clock flush on East Brick Wall above the Pool Cue Rack!
   const clockGroup = new THREE.Group();
-  clockGroup.position.set(19.82, y0 + 3.12, 7.15);
+  clockGroup.position.set(19.862, y0 + 3.12, 7.15);
   clockGroup.rotation.y = -Math.PI / 2;
   clockGroup.name = 'Prop_SunburstWallClock';
   const clockBezel = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.014, 10, 24), mats.brassAccent);
@@ -4408,42 +4599,83 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   clockHub.position.set(0, 0, 0.037);
   clockGroup.add(clockHub);
   group.add(clockGroup);
+  // Subtle warm brick halo behind the 1954 Sunburst Wall Clock so its brass rays pop cleanly
+  const clockWash = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.95), mats.warmPoolGlowMat);
+  clockWash.rotation.y = -Math.PI / 2;
+  clockWash.position.set(19.852, y0 + 3.12, 7.15);
+  group.add(clockWash);
 
-  // Pair of Vintage Chrome & Oxblood Arcade Stools tucked casually in front of Arcade Cabinets #2 & #4
+  // Heirloom Walnut & Brass 2-Wire Billiard Tally-Bead Score Counter flush on East brick pier with clean clearance above Pinball #2
+  const scorerGroup = new THREE.Group();
+  scorerGroup.position.set(19.830, y0 + 2.34, 5.68);
+  scorerGroup.name = 'Prop_BilliardBeadScorer';
+  const scorerEndGeo = createBeadScorerEndPostGeometry();
+  for (const ez of [-0.42, 0.42]) {
+    const endPost = new THREE.Mesh(scorerEndGeo, mats.cappingWood);
+    endPost.position.set(0, 0, ez);
+    endPost.castShadow = true;
+    scorerGroup.add(endPost);
+  }
+  const scorerWireGeo = new THREE.CylinderGeometry(0.0045, 0.0045, 0.84, 8);
+  scorerWireGeo.rotateX(Math.PI / 2);
+  const scorerBeadGeo = new THREE.SphereGeometry(0.019, 12, 8);
+  for (const [rowIdx, wy] of [0.055, -0.055].entries()) {
+    const wire = new THREE.Mesh(scorerWireGeo, mats.brassAccent);
+    wire.position.set(-0.024, wy, 0);
+    scorerGroup.add(wire);
+    for (let bi = 0; bi < 7; bi++) {
+      // Natural mid-game bead tally split: scored beads slid left, remaining beads right
+      const isScored = bi < (rowIdx === 0 ? 4 : 3);
+      const bz = isScored ? -0.34 + bi * 0.044 : 0.14 + (bi - (rowIdx === 0 ? 4 : 3)) * 0.044;
+      const bead = new THREE.Mesh(
+        scorerBeadGeo,
+        bi % 2 === 0 ? mats.barWoodLacquer : mats.porcelainCream,
+      );
+      bead.scale.set(0.85, 0.85, 1.18);
+      bead.position.set(-0.024, wy, bz);
+      scorerGroup.add(bead);
+    }
+  }
+  group.add(scorerGroup);
+
+  // Pair of Vintage Chrome & Oxblood Arcade Stools positioned at clean seated distance in front of Arcade Cabinets #2 & #4
   const arcStoolSeatGeo = createDomedBarstoolSeatGeometry(0.185);
   const arcStoolPedGeo = createTrumpetPedestalGeometry(0.58, 0.21, 0.030, 0.082);
   const arcStoolBtnGeo = createUpholsteryButtonGeometry();
-  for (const [asx, asz] of [[17.92, -2.15], [17.92, 0.75]]) {
+  for (const [sIdx, [asx, asz]] of ([[18.14, -2.15], [18.14, 0.75]] as Array<[number, number]>).entries()) {
+    const stoolGrp = new THREE.Group();
+    stoolGrp.position.set(asx, y0, asz);
+    stoolGrp.name = `Arcade_Stool_${sIdx + 1}`;
     const aSeat = new THREE.Mesh(arcStoolSeatGeo, mats.vinylOxblood);
-    aSeat.position.set(asx, y0 + 0.58, asz);
+    aSeat.position.set(0, 0.58, 0);
     aSeat.castShadow = true;
-    group.add(aSeat);
+    stoolGrp.add(aSeat);
     const aBtn = new THREE.Mesh(arcStoolBtnGeo, mats.brassAccent);
-    aBtn.position.set(asx, y0 + 0.684, asz);
-    group.add(aBtn);
+    aBtn.position.set(0, 0.684, 0);
+    stoolGrp.add(aBtn);
     const aPipe = new THREE.Mesh(new THREE.TorusGeometry(0.184, 0.010, 8, 18), mats.creamPipingMat);
     aPipe.rotation.x = Math.PI / 2;
-    aPipe.position.set(asx, y0 + 0.652, asz);
-    group.add(aPipe);
+    aPipe.position.set(0, 0.652, 0);
+    stoolGrp.add(aPipe);
     const aPed = new THREE.Mesh(arcStoolPedGeo, mats.chromeMetal);
-    aPed.position.set(asx, y0, asz);
     aPed.castShadow = true;
-    group.add(aPed);
+    stoolGrp.add(aPed);
     const aRing = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.011, 8, 18), mats.chromeMetal);
     aRing.rotation.x = Math.PI / 2;
-    aRing.position.set(asx, y0 + 0.20, asz);
-    group.add(aRing);
+    aRing.position.set(0, 0.20, 0);
+    stoolGrp.add(aRing);
     const aAo = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), mats.aoCircleMat);
     aAo.rotation.x = -Math.PI / 2;
-    aAo.position.set(asx, y0 + 0.012, asz);
-    group.add(aAo);
+    aAo.position.set(0, 0.012, 0);
+    stoolGrp.add(aAo);
+    group.add(stoolGrp);
   }
   const cueRestGeo = createNotchedCueShelfGeometry();
   const cueBotRest = new THREE.Mesh(cueRestGeo, mats.cappingWood);
-  cueBotRest.position.set(19.74, y0 + 1.05, 7.15);
+  cueBotRest.position.set(19.765, y0 + 1.05, 7.15);
   group.add(cueBotRest);
   const cueTopClip = new THREE.Mesh(cueRestGeo, mats.cappingWood);
-  cueTopClip.position.set(19.74, y0 + 2.25, 7.15);
+  cueTopClip.position.set(19.765, y0 + 2.25, 7.15);
   group.add(cueTopClip);
   const cueButtGeo = createPoolCueButtGeometry();
   const cueShaftGeo = createPoolCueShaftGeometry();
@@ -4453,33 +4685,33 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   for (let q = 0; q < 6; q++) {
     const qz = 6.82 + q * 0.13;
     const butt = new THREE.Mesh(cueButtGeo, q % 2 === 0 ? mats.barWoodLacquer : mats.vinylOxblood);
-    butt.position.set(19.71, y0 + 1.07, qz);
+    butt.position.set(19.735, y0 + 1.07, qz);
     group.add(butt);
     const joint = new THREE.Mesh(cueJointRingGeo, mats.brassAccent);
-    joint.position.set(19.71, y0 + 1.68, qz);
+    joint.position.set(19.735, y0 + 1.68, qz);
     group.add(joint);
     const shaft = new THREE.Mesh(cueShaftGeo, mats.formicaCounter);
-    shaft.position.set(19.71, y0 + 1.07, qz);
+    shaft.position.set(19.735, y0 + 1.07, qz);
     group.add(shaft);
     const tip = new THREE.Mesh(cueTipGeo, mats.handicapBlue);
-    tip.position.set(19.71, y0 + 1.07, qz);
+    tip.position.set(19.735, y0 + 1.07, qz);
     group.add(tip);
     const topBrassClip = new THREE.Mesh(cueClipCollarGeo, mats.brassAccent);
-    topBrassClip.position.set(19.71, y0 + 2.24, qz);
+    topBrassClip.position.set(19.735, y0 + 2.24, qz);
     group.add(topBrassClip);
   }
   const eastPosterFrameGeo = createRecessedFrameGeometry(0.88, 1.24, 0.065, 0.055);
   for (const [pIdx, pz] of [-2.4, 1.4, 13.0].entries()) {
     const pFrame = new THREE.Mesh(eastPosterFrameGeo, mats.cappingWood);
     pFrame.rotation.y = -Math.PI / 2;
-    pFrame.position.set(19.77, y0 + 2.75, pz);
+    pFrame.position.set(19.819, y0 + 2.75, pz);
     pFrame.name = `EastPoster_Frame_${pz}`;
     group.add(pFrame);
     const poster = new THREE.Mesh(
       new THREE.PlaneGeometry(0.76, 1.12),
       pIdx % 2 === 0 ? mats.vintagePosterMatB : mats.vintagePosterMat,
     );
-    poster.position.set(19.78, y0 + 2.75, pz);
+    poster.position.set(19.829, y0 + 2.75, pz);
     poster.rotation.y = -Math.PI / 2;
     group.add(poster);
   }
@@ -4497,6 +4729,10 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   pubTblRim.rotation.x = Math.PI / 2;
   pubTblRim.position.set(14.6, y0 + 1.06, 8.2);
   group.add(pubTblRim);
+  const pubTblGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.68), mats.warmPoolGlowMat);
+  pubTblGlow.rotation.x = -Math.PI / 2;
+  pubTblGlow.position.set(14.6, y0 + 1.088, 8.2);
+  group.add(pubTblGlow);
   // Lived-in tabletop drinks on turned brass coasters + chrome diner napkin caddy on the foreground pub table
   const pubPintGeo = createPintGlassGeometry();
   const pubPintLiquidGeo = createPintLiquidGeometry();
@@ -4805,10 +5041,10 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     pool.add(endFinial);
   }
   const lampCanopy = new THREE.Mesh(createRoundedRectTopGeometry(0.16, 1.16, 0.036, 0.06), mats.brassAccent);
-  lampCanopy.position.set(0, 4.84, 0);
+  lampCanopy.position.set(0, 4.812, 0);
   pool.add(lampCanopy);
   const lampMedallionGeo = createTurnedCollarGeometry(0.052, 0.014, 0.048);
-  const beadedRodGeo = createBeadedBrassRodGeometry(2.55);
+  const beadedRodGeo = createBeadedBrassRodGeometry(2.52);
   for (const rz of [-0.45, 0.45]) {
     const chain = new THREE.Mesh(beadedRodGeo, mats.brassAccent);
     chain.position.set(0, 2.28, rz);
@@ -4818,7 +5054,7 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
     pool.add(botMed);
     const topMed = new THREE.Mesh(lampMedallionGeo, mats.brassAccent);
     topMed.rotation.x = Math.PI;
-    topMed.position.set(0, 4.83, rz);
+    topMed.position.set(0, 4.81, rz);
     pool.add(topMed);
   }
   const tiffanyGeo = createTiffanyShadeGeometry();
@@ -4905,6 +5141,12 @@ export function buildFrontDeskArcadeAndProShop(mats: BowlingAlleyMaterials): THR
   trophyLightTube.position.set(-0.1, 2.235, 0);
   trophyLightTube.name = 'TrophyCase_LightStrip';
   trophy.add(trophyLightTube);
+  // Warm interior museum showcase wash illuminating the crimson velvet backing & golden trophies
+  const trophyVelvetWash = new THREE.Mesh(new THREE.PlaneGeometry(2.86, 1.56), mats.warmPoolGlowMat);
+  trophyVelvetWash.rotation.y = -Math.PI / 2;
+  trophyVelvetWash.position.set(0.232, 1.44, 0);
+  trophyVelvetWash.name = 'TrophyCase_VelvetWarmWash';
+  trophy.add(trophyVelvetWash);
   // Turned beaded brass center mullion with collars + beveled crystal-clear showcase glass
   const trophyMullion = new THREE.Mesh(createBeadedBrassRodGeometry(1.72), mats.brassAccent);
   trophyMullion.position.set(-0.31, 0.54, 0);

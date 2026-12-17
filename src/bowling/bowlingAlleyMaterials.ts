@@ -105,6 +105,28 @@ export interface BowlingAlleyMaterials {
   woodwardStreetSignMat: THREE.MeshStandardMaterial;
   proShopSignMat: THREE.MeshStandardMaterial;
   rateTentCardMat: THREE.MeshStandardMaterial;
+  restroomFloorTile: THREE.MeshStandardMaterial;
+  restroomWallTile: THREE.MeshStandardMaterial;
+  restroomUpperWall: THREE.MeshStandardMaterial;
+  restroomCeilingPlaster: THREE.MeshStandardMaterial;
+  restroomWalnutTrim: THREE.MeshStandardMaterial;
+  restroomCoveBase: THREE.MeshStandardMaterial;
+  restroomRubberMat: THREE.MeshStandardMaterial;
+  restroomWaterPool: THREE.MeshPhysicalMaterial;
+  restroomWashHandsMat: THREE.MeshStandardMaterial;
+  restroomArtPrintMatA: THREE.MeshStandardMaterial;
+  restroomArtPrintMatB: THREE.MeshStandardMaterial;
+  restroomVendingMat: THREE.MeshStandardMaterial;
+  restroomSoapMat: THREE.MeshStandardMaterial;
+  restroomVacantMat: THREE.MeshStandardMaterial;
+  restroomOccupiedMat: THREE.MeshStandardMaterial;
+  stallPartitionTeal: THREE.MeshStandardMaterial;
+  sanitaryPorcelain: THREE.MeshPhysicalMaterial;
+  vanityMirrorMat: THREE.MeshPhysicalMaterial;
+  milkGlassSconceMat: THREE.MeshStandardMaterial;
+  restroomsSignMat: THREE.MeshStandardMaterial;
+  menSignMat: THREE.MeshStandardMaterial;
+  womenSignMat: THREE.MeshStandardMaterial;
 
   neonRedTube: THREE.MeshStandardMaterial;
   neonCyanTube: THREE.MeshStandardMaterial;
@@ -1170,6 +1192,234 @@ export function createBowlingAlleyMaterials(
   rateTentCardMat.roughness = 0.72;
   rateTentCardMat.envMapIntensity = 0.22;
 
+  const restroomFloorTile = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomFloorTile',
+      color: 0xffffff,
+      map: tex.restroomFloorTileAlbedo,
+      normalMap: tex.restroomFloorTileNormal,
+      normalScale: new THREE.Vector2(0.55, 0.55),
+      roughness: 0.34,
+      metalness: 0.04,
+      envMapIntensity: 0.65,
+    }),
+  );
+
+  const restroomWallTile = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomWallTile',
+      color: 0xffffff,
+      map: tex.restroomWallTileAlbedo,
+      normalMap: tex.restroomWallTileNormal,
+      normalScale: new THREE.Vector2(0.5, 0.5),
+      roughness: 0.24,
+      metalness: 0.05,
+      envMapIntensity: 0.72,
+    }),
+  );
+
+  const restroomUpperWall = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomUpperPlaster',
+      color: 0xffffff,
+      map: tex.restroomWallpaperAlbedo,
+      normalMap: tex.restroomWallpaperNormal,
+      normalScale: new THREE.Vector2(0.32, 0.32),
+      roughness: 0.78,
+      metalness: 0.03,
+      envMapIntensity: 0.42,
+    }),
+  );
+
+  const restroomCeilingPlaster = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomCeilingPlaster',
+      color: 0xffffff,
+      map: tex.restroomCeilingAlbedo,
+      normalMap: tex.restroomCeilingNormal,
+      normalScale: new THREE.Vector2(0.45, 0.45),
+      roughness: 0.88,
+      metalness: 0.0,
+      envMapIntensity: 0.24,
+    }),
+  );
+
+  const restroomWalnutTrim = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomWalnutTrim',
+      color: 0x4f2e1a,
+      roughness: 0.36,
+      metalness: 0.05,
+      envMapIntensity: 0.48,
+    }),
+  );
+
+  const restroomCoveBase = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomCoveBaseTile',
+      color: 0x185058,
+      roughness: 0.22,
+      metalness: 0.06,
+      envMapIntensity: 0.75,
+    }),
+  );
+
+  const restroomRubberMat = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomRubberMat',
+      color: 0x22262b,
+      roughness: 0.88,
+      metalness: 0.04,
+      envMapIntensity: 0.22,
+    }),
+  );
+
+  const restroomWaterPool = reg(
+    new THREE.MeshPhysicalMaterial({
+      name: 'WoodwardLanes_RestroomWaterPool',
+      color: 0x2e6470,
+      roughness: 0.06,
+      metalness: 0.05,
+      clearcoat: isSoftwareGl ? 0.0 : 1.0,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 1.25,
+    }),
+  );
+
+  const restroomWashHandsMat = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomWashHandsPrint',
+      color: 0xffffff,
+      map: tex.restroomWashHandsSignMap,
+      roughness: 0.76,
+      metalness: 0.0,
+      envMapIntensity: 0.14,
+    }),
+  );
+
+  const restroomArtPrintMatA = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomArtPrintA',
+      color: 0xffffff,
+      map: tex.restroomArtPrintMapA,
+      roughness: 0.56,
+      metalness: 0.02,
+      envMapIntensity: 0.26,
+    }),
+  );
+
+  const restroomArtPrintMatB = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomArtPrintB',
+      color: 0xffffff,
+      map: tex.restroomArtPrintMapB,
+      roughness: 0.56,
+      metalness: 0.02,
+      envMapIntensity: 0.26,
+    }),
+  );
+
+  const restroomVendingMat = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomVendingFront',
+      color: 0xffffff,
+      map: tex.restroomVendingFrontMap,
+      roughness: 0.28,
+      metalness: 0.32,
+      envMapIntensity: 0.85,
+    }),
+  );
+
+  const restroomSoapMat = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomSoapLinen',
+      color: 0xf5ecd9,
+      roughness: 0.68,
+      metalness: 0.02,
+      envMapIntensity: 0.3,
+    }),
+  );
+
+  const restroomVacantMat = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomLatchVacant',
+      color: 0x10b981,
+      emissive: 0x059669,
+      emissiveIntensity: 0.22,
+      roughness: 0.3,
+      metalness: 0.1,
+    }),
+  );
+
+  const restroomOccupiedMat = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomLatchOccupied',
+      color: 0xdc2626,
+      emissive: 0x991b1b,
+      emissiveIntensity: 0.24,
+      roughness: 0.3,
+      metalness: 0.1,
+    }),
+  );
+
+  const stallPartitionTeal = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_RestroomStallEnamel',
+      color: 0xffffff,
+      map: tex.restroomEnamelAlbedo,
+      normalMap: tex.restroomEnamelNormal,
+      normalScale: new THREE.Vector2(0.42, 0.42),
+      roughness: 0.24,
+      metalness: 0.28,
+      envMapIntensity: 0.92,
+    }),
+  );
+
+  const sanitaryPorcelain = reg(
+    new THREE.MeshPhysicalMaterial({
+      name: 'WoodwardLanes_SanitaryPorcelain',
+      color: 0xf4f2eb,
+      roughness: 0.14,
+      metalness: 0.02,
+      clearcoat: isSoftwareGl ? 0.0 : 0.82,
+      clearcoatRoughness: 0.10,
+      envMapIntensity: 0.85,
+    }),
+  );
+
+  const vanityMirrorMat = reg(
+    new THREE.MeshPhysicalMaterial({
+      name: 'WoodwardLanes_RestroomVanityMirror',
+      color: 0xffffff,
+      map: tex.restroomMirrorAlbedo,
+      roughness: 0.08,
+      metalness: 0.68,
+      emissive: 0x566c78,
+      emissiveIntensity: 0.14,
+      clearcoat: isSoftwareGl ? 0.0 : 0.95,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 1.9,
+    }),
+  );
+
+  const milkGlassSconceMat = reg(
+    new THREE.MeshStandardMaterial({
+      name: 'WoodwardLanes_Emissive_MilkGlassSconce',
+      color: 0xfff5e4,
+      emissive: 0xffd28a,
+      emissiveIntensity: 1.55,
+      roughness: 0.26,
+      metalness: 0.04,
+    }),
+  );
+
+  const restroomsSignMat = makeSign('WoodwardLanes_Emissive_RestroomsSign', tex.restroomsSignMap, 1.05);
+  restroomsSignMat.roughness = 0.42;
+  const menSignMat = makeSign('WoodwardLanes_Emissive_MenSign', tex.menSignMap, 0.95);
+  menSignMat.roughness = 0.42;
+  const womenSignMat = makeSign('WoodwardLanes_Emissive_WomenSign', tex.womenSignMap, 0.95);
+  womenSignMat.roughness = 0.42;
+
   const sconceWashMat = reg(
     new THREE.MeshBasicMaterial({
       name: 'WoodwardLanes_Additive_SconceWallWash',
@@ -1274,6 +1524,7 @@ export function createBowlingAlleyMaterials(
   applyWorldPatinaShader(interiorDrywall, 'int_brick', 0.15, 0.16, 0.2);
   applyWorldPatinaShader(bowlingCarpet, 'carpet', 0.11, 0.16, 0.04);
   applyWorldPatinaShader(walnutPanel, 'walnut', 0.18, 0.14, 0.16);
+  applyWorldPatinaShader(restroomFloorTile, 'restroom_floor', 0.26, 0.08, 0.1);
 
   return {
     detroitBrick,
@@ -1375,6 +1626,28 @@ export function createBowlingAlleyMaterials(
     woodwardStreetSignMat,
     proShopSignMat,
     rateTentCardMat,
+    restroomFloorTile,
+    restroomWallTile,
+    restroomUpperWall,
+    restroomCeilingPlaster,
+    restroomWalnutTrim,
+    restroomCoveBase,
+    restroomRubberMat,
+    restroomWaterPool,
+    restroomWashHandsMat,
+    restroomArtPrintMatA,
+    restroomArtPrintMatB,
+    restroomVendingMat,
+    restroomSoapMat,
+    restroomVacantMat,
+    restroomOccupiedMat,
+    stallPartitionTeal,
+    sanitaryPorcelain,
+    vanityMirrorMat,
+    milkGlassSconceMat,
+    restroomsSignMat,
+    menSignMat,
+    womenSignMat,
 
     neonRedTube,
     neonCyanTube,
@@ -1411,6 +1684,10 @@ export function createBowlingAlleyMaterials(
       overheadScoreboardMatC.emissiveIntensity = sbInt;
       barMenuBoardMat.emissiveIntensity = 1.0 * m;
       proShopSignMat.emissiveIntensity = 0.92 * m;
+      restroomsSignMat.emissiveIntensity = (isCosmic ? 1.35 : 1.05) * m;
+      menSignMat.emissiveIntensity = (isCosmic ? 1.25 : 0.95) * m;
+      womenSignMat.emissiveIntensity = (isCosmic ? 1.25 : 0.95) * m;
+      milkGlassSconceMat.emissiveIntensity = (isCosmic ? 1.15 : 1.48) * m;
       neonBeerSignMat.emissiveIntensity = (isCosmic ? 1.85 : 1.38) * m;
       neonBeerSignMatB.emissiveIntensity = (isCosmic ? 1.85 : 1.38) * m;
       const mqInt = (isCosmic ? 1.85 : 1.42) * m;

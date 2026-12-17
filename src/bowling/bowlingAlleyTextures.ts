@@ -84,6 +84,24 @@ export interface BowlingTextureSet {
   warmPoolGlowTex: THREE.CanvasTexture;
   arcadeGlowTex: THREE.CanvasTexture;
   aoRadialTex: THREE.CanvasTexture;
+  restroomFloorTileAlbedo: THREE.CanvasTexture;
+  restroomFloorTileNormal: THREE.CanvasTexture;
+  restroomWallTileAlbedo: THREE.CanvasTexture;
+  restroomWallTileNormal: THREE.CanvasTexture;
+  restroomWallpaperAlbedo: THREE.CanvasTexture;
+  restroomWallpaperNormal: THREE.CanvasTexture;
+  restroomCeilingAlbedo: THREE.CanvasTexture;
+  restroomCeilingNormal: THREE.CanvasTexture;
+  restroomEnamelAlbedo: THREE.CanvasTexture;
+  restroomEnamelNormal: THREE.CanvasTexture;
+  restroomMirrorAlbedo: THREE.CanvasTexture;
+  restroomWashHandsSignMap: THREE.CanvasTexture;
+  restroomArtPrintMapA: THREE.CanvasTexture;
+  restroomArtPrintMapB: THREE.CanvasTexture;
+  restroomVendingFrontMap: THREE.CanvasTexture;
+  restroomsSignMap: THREE.CanvasTexture;
+  menSignMap: THREE.CanvasTexture;
+  womenSignMap: THREE.CanvasTexture;
 
   dispose: () => void;
 }
@@ -2416,6 +2434,483 @@ function buildSignageAndScreenMaps(maxAniso: number) {
   ag.fillStyle = agGrad;
   ag.fillRect(0, 0, 256, 256);
 
+  // 28. Mid-Century Detroit Restroom Terrazzo & Checkerboard Mosaic Floor Tile (albedo + normal)
+  const { canvas: rfAlb, ctx: rf } = createCanvas(512, 512);
+  const { canvas: rfHgt, ctx: rfh } = createCanvas(512, 512);
+  const rfRand = makeSeededRand(50519);
+  rf.fillStyle = '#3a3f46';
+  rf.fillRect(0, 0, 512, 512);
+  rfh.fillStyle = '#505050';
+  rfh.fillRect(0, 0, 512, 512);
+  const tileN = 8;
+  const tileS = 512 / tileN;
+  for (let ty = 0; ty < tileN; ty++) {
+    for (let tx = 0; tx < tileN; tx++) {
+      const ox = tx * tileS;
+      const oy = ty * tileS;
+      const isTealAccent = (tx + ty) % 2 === 0 && (tx % 2 === 0 || ty % 2 === 0);
+      const isCharcoalDot = (tx % 4 === 1) && (ty % 4 === 1);
+      rf.fillStyle = isCharcoalDot
+        ? '#26393f'
+        : isTealAccent
+          ? '#6da3a8'
+          : '#e5dfd1';
+      rf.fillRect(ox + 2.5, oy + 2.5, tileS - 5, tileS - 5);
+      // Subtle ceramic bevel shading
+      const tg = rf.createLinearGradient(ox, oy, ox + tileS, oy + tileS);
+      tg.addColorStop(0, 'rgba(255,255,255,0.10)');
+      tg.addColorStop(1, 'rgba(0,0,0,0.08)');
+      rf.fillStyle = tg;
+      rf.fillRect(ox + 2.5, oy + 2.5, tileS - 5, tileS - 5);
+      // Subtle terrazzo aggregate flecks inside cream & teal tiles
+      for (let sp = 0; sp < 14; sp++) {
+        rf.fillStyle = rfRand() > 0.5 ? 'rgba(42,60,64,0.18)' : 'rgba(255,250,240,0.22)';
+        rf.fillRect(ox + 6 + rfRand() * (tileS - 12), oy + 6 + rfRand() * (tileS - 12), 2.5, 2.5);
+      }
+      rfh.fillStyle = '#dcdcdc';
+      rfh.fillRect(ox + 3, oy + 3, tileS - 6, tileS - 6);
+    }
+  }
+
+  // 29. Mid-Century Glazed Cream & Seafoam Subway Wall Tile (albedo + normal)
+  const { canvas: rwAlb, ctx: rw } = createCanvas(512, 512);
+  const { canvas: rwHgt, ctx: rwh } = createCanvas(512, 512);
+  rw.fillStyle = '#a8a296';
+  rw.fillRect(0, 0, 512, 512);
+  rwh.fillStyle = '#484848';
+  rwh.fillRect(0, 0, 512, 512);
+  const rwRows = 8;
+  const rwCols = 4;
+  const rwH = 512 / rwRows;
+  const rwW = 512 / rwCols;
+  for (let r = 0; r < rwRows; r++) {
+    const isTrimBand = r === 1;
+    const xOff = (r % 2) * (rwW * 0.5);
+    for (let c = -1; c <= rwCols; c++) {
+      const rx = c * rwW + xOff;
+      const ry = r * rwH;
+      const g = rw.createLinearGradient(rx, ry, rx, ry + rwH);
+      if (isTrimBand) {
+        g.addColorStop(0, '#2c767f');
+        g.addColorStop(0.5, '#1f5e66');
+        g.addColorStop(1, '#184b52');
+      } else {
+        g.addColorStop(0, '#f3ede0');
+        g.addColorStop(0.55, '#eae3d2');
+        g.addColorStop(1, '#ddd5c2');
+      }
+      rw.fillStyle = g;
+      rw.fillRect(rx + 2, ry + 2, rwW - 4, rwH - 4);
+      rwh.fillStyle = '#e4e4e4';
+      rwh.fillRect(rx + 2.5, ry + 2.5, rwW - 5, rwH - 5);
+    }
+  }
+
+  // 30. Illuminated Mid-Century Blade Sign: "RESTROOMS"
+  const { canvas: rsC, ctx: rs } = createCanvas(512, 256);
+  const rsBg = rs.createLinearGradient(0, 0, 0, 256);
+  rsBg.addColorStop(0, '#0f2d34');
+  rsBg.addColorStop(0.5, '#174852');
+  rsBg.addColorStop(1, '#0b2228');
+  rs.fillStyle = rsBg;
+  rs.fillRect(0, 0, 512, 256);
+  rs.strokeStyle = '#fbbf24';
+  rs.lineWidth = 8;
+  rs.strokeRect(14, 14, 484, 228);
+  rs.strokeStyle = '#5eead4';
+  rs.lineWidth = 3;
+  rs.strokeRect(26, 26, 460, 204);
+  rs.textAlign = 'center';
+  rs.fillStyle = '#fff5dc';
+  rs.font = 'bold 54px "Outfit", sans-serif';
+  rs.fillText('RESTROOMS', 256, 118);
+  rs.fillStyle = '#5eead4';
+  rs.font = 'bold 28px "IBM Plex Mono", monospace';
+  rs.fillText('◄  MEN      WOMEN  ►', 256, 186);
+
+  // 31. Illuminated Header Plaques: "MEN" & "WOMEN"
+  const makeDoorPlaque = (title: string, accentHex: string, iconKind: 'men' | 'women') => {
+    const { canvas: dpC, ctx: dp } = createCanvas(512, 192);
+    const dbg = dp.createLinearGradient(0, 0, 0, 192);
+    dbg.addColorStop(0, '#102a30');
+    dbg.addColorStop(1, '#0a1c21');
+    dp.fillStyle = dbg;
+    dp.fillRect(0, 0, 512, 192);
+    dp.strokeStyle = accentHex;
+    dp.lineWidth = 7;
+    dp.strokeRect(12, 12, 488, 168);
+    // Crisp mid-century pictogram silhouette on left
+    dp.fillStyle = accentHex;
+    dp.beginPath();
+    dp.arc(82, 62, 16, 0, Math.PI * 2);
+    dp.fill();
+    if (iconKind === 'men') {
+      dp.fillRect(62, 84, 40, 48);
+      dp.fillRect(64, 132, 15, 32);
+      dp.fillRect(85, 132, 15, 32);
+    } else {
+      dp.beginPath();
+      dp.moveTo(68, 84);
+      dp.lineTo(96, 84);
+      dp.lineTo(110, 138);
+      dp.lineTo(54, 138);
+      dp.closePath();
+      dp.fill();
+      dp.fillRect(67, 138, 12, 26);
+      dp.fillRect(85, 138, 12, 26);
+    }
+    dp.textAlign = 'center';
+    dp.fillStyle = '#fff5dc';
+    dp.font = 'bold 64px "Outfit", sans-serif';
+    dp.fillText(title, 304, 118);
+    return configureTexture(dpC, true, 1, 1, maxAniso, true);
+  };
+
+  // 32. Mid-Century 1954 Detroit Restroom Atomic-Starburst Linen Wallpaper (albedo + normal)
+  const { canvas: wpAlb, ctx: wpa } = createCanvas(512, 512);
+  const { canvas: wpHgt, ctx: wph } = createCanvas(512, 512);
+  const wpRand = makeSeededRand(741954);
+  wpa.fillStyle = '#e4dcc8';
+  wpa.fillRect(0, 0, 512, 512);
+  wph.fillStyle = '#808080';
+  wph.fillRect(0, 0, 512, 512);
+  // Fine horizontal & vertical woven grasscloth/linen fibers
+  for (let i = 0; i < 420; i++) {
+    const y = wpRand() * 512;
+    wpa.fillStyle = wpRand() > 0.5 ? 'rgba(176,162,136,0.16)' : 'rgba(255,250,238,0.18)';
+    wpa.fillRect(0, y, 512, 1.5);
+    wph.fillStyle = wpRand() > 0.5 ? 'rgba(148,148,148,0.35)' : 'rgba(108,108,108,0.35)';
+    wph.fillRect(0, y, 512, 1.5);
+  }
+  for (let i = 0; i < 240; i++) {
+    const x = wpRand() * 512;
+    wpa.fillStyle = 'rgba(166,154,128,0.11)';
+    wpa.fillRect(x, 0, 1.2, 512);
+  }
+  // Subtle geometric diamond trellis & muted brass/seafoam atomic starburst motif
+  wpa.strokeStyle = 'rgba(42, 110, 114, 0.22)';
+  wpa.lineWidth = 2;
+  for (let step = -512; step <= 1024; step += 128) {
+    wpa.beginPath();
+    wpa.moveTo(step, 0);
+    wpa.lineTo(step + 512, 512);
+    wpa.stroke();
+    wpa.beginPath();
+    wpa.moveTo(step, 512);
+    wpa.lineTo(step + 512, 0);
+    wpa.stroke();
+  }
+  const drawAtomicStar = (cx: number, cy: number, rBig: number, color: string) => {
+    wpa.save();
+    wpa.translate(cx, cy);
+    wpa.strokeStyle = color;
+    wpa.lineWidth = 2.2;
+    for (let k = 0; k < 4; k++) {
+      const a = (k * Math.PI) / 4;
+      const len = k % 2 === 0 ? rBig : rBig * 0.56;
+      wpa.beginPath();
+      wpa.moveTo(-Math.cos(a) * len, -Math.sin(a) * len);
+      wpa.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+      wpa.stroke();
+    }
+    wpa.fillStyle = '#c89b44';
+    wpa.beginPath();
+    wpa.arc(0, 0, 3.2, 0, Math.PI * 2);
+    wpa.fill();
+    wpa.restore();
+    wph.fillStyle = '#a4a4a4';
+    wph.beginPath();
+    wph.arc(cx, cy, 4.5, 0, Math.PI * 2);
+    wph.fill();
+  };
+  for (let gy = 0; gy < 4; gy++) {
+    for (let gx = 0; gx < 4; gx++) {
+      const cx = gx * 128 + 64;
+      const cy = gy * 128 + 64;
+      drawAtomicStar(cx, cy, (gx + gy) % 2 === 0 ? 18 : 13, (gx + gy) % 2 === 0 ? 'rgba(184,136,52,0.52)' : 'rgba(34,106,112,0.44)');
+    }
+  }
+
+  // 32b. 1954 Perforated Cream Acoustic Ceiling Tile Texture (albedo + normal)
+  const { canvas: rcAlb, ctx: rca } = createCanvas(512, 512);
+  const { canvas: rcHgt, ctx: rch } = createCanvas(512, 512);
+  const rcRand = makeSeededRand(195432);
+  rca.fillStyle = '#f2ecdc';
+  rca.fillRect(0, 0, 512, 512);
+  rch.fillStyle = '#888888';
+  rch.fillRect(0, 0, 512, 512);
+  // 4x4 grid of 12-inch beveled acoustic ceiling tiles with subtle pinhole acoustic perforations
+  for (let ty = 0; ty < 4; ty++) {
+    for (let tx = 0; tx < 4; tx++) {
+      const x0 = tx * 128;
+      const y0 = ty * 128;
+      const shade = Math.round((rcRand() - 0.5) * 6);
+      rca.fillStyle = `rgb(${242 + shade},${236 + shade},${220 + shade})`;
+      rca.fillRect(x0 + 2, y0 + 2, 124, 124);
+      rca.strokeStyle = 'rgba(136,124,104,0.34)';
+      rca.lineWidth = 2.5;
+      rca.strokeRect(x0 + 1, y0 + 1, 126, 126);
+      rch.strokeStyle = '#383838';
+      rch.lineWidth = 3;
+      rch.strokeRect(x0 + 1, y0 + 1, 126, 126);
+      for (let py = 14; py < 118; py += 16) {
+        for (let px = 14; px < 118; px += 16) {
+          const jitterX = (rcRand() - 0.5) * 3;
+          const jitterY = (rcRand() - 0.5) * 3;
+          const r = 1.4 + rcRand() * 0.9;
+          rca.fillStyle = 'rgba(148,136,118,0.22)';
+          rca.beginPath();
+          rca.arc(x0 + px + jitterX, y0 + py + jitterY, r, 0, Math.PI * 2);
+          rca.fill();
+          rch.fillStyle = '#4e4e4e';
+          rch.beginPath();
+          rch.arc(x0 + px + jitterX, y0 + py + jitterY, r + 0.4, 0, Math.PI * 2);
+          rch.fill();
+        }
+      }
+    }
+  }
+
+  // 32c. Baked Mid-Century Porcelain-Enamel Teal Steel Stall Partition Texture (albedo + normal)
+  const { canvas: enAlb, ctx: ena } = createCanvas(512, 512);
+  const { canvas: enHgt, ctx: enh } = createCanvas(512, 512);
+  const enRand = makeSeededRand(195488);
+  const enGrad = ena.createLinearGradient(0, 0, 0, 512);
+  enGrad.addColorStop(0.0, '#257684');
+  enGrad.addColorStop(0.35, '#1e6976');
+  enGrad.addColorStop(0.75, '#195a66');
+  enGrad.addColorStop(1.0, '#144c56');
+  ena.fillStyle = enGrad;
+  ena.fillRect(0, 0, 512, 512);
+  enh.fillStyle = '#808080';
+  enh.fillRect(0, 0, 512, 512);
+  // Subtle baked hammertone/powder-coat enamel micro-grain + satin vertical rolling sheen
+  for (let i = 0; i < 4800; i++) {
+    const px = enRand() * 512;
+    const py = enRand() * 512;
+    ena.fillStyle = enRand() > 0.5 ? 'rgba(255,255,255,0.032)' : 'rgba(6,24,28,0.048)';
+    ena.fillRect(px, py, 2 + enRand() * 3, 2 + enRand() * 3);
+    const hv = Math.round(118 + enRand() * 20);
+    enh.fillStyle = `rgb(${hv},${hv},${hv})`;
+    enh.fillRect(px, py, 3, 3);
+  }
+  for (let s = 0; s < 32; s++) {
+    const sx = enRand() * 512;
+    ena.fillStyle = s % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.028)';
+    ena.fillRect(sx, 0, 8 + enRand() * 14, 512);
+  }
+  // Subtle perimeter edge highlight/shadow giving fabricated folded sheet-metal panel depth
+  ena.strokeStyle = 'rgba(255,255,255,0.09)';
+  ena.lineWidth = 8;
+  ena.strokeRect(10, 10, 492, 492);
+  ena.strokeStyle = 'rgba(4,20,24,0.18)';
+  ena.lineWidth = 6;
+  ena.strokeRect(3, 3, 506, 506);
+
+  // 33. Silvered Vanity Mirror Glass Reflection Texture (feathered room reflection + overhead glow + bevel sheen)
+  const { canvas: mrC, ctx: mr } = createCanvas(512, 256);
+  const mrBg = mr.createLinearGradient(0, 0, 0, 256);
+  mrBg.addColorStop(0.0, '#d8e2e4');
+  mrBg.addColorStop(0.24, '#e6eceb');
+  mrBg.addColorStop(0.46, '#ccd7da');
+  mrBg.addColorStop(0.52, '#b0bfc4');
+  mrBg.addColorStop(0.56, '#c7d3d6');
+  mrBg.addColorStop(0.76, '#9cb6bc');
+  mrBg.addColorStop(0.84, '#6d98a0');
+  mrBg.addColorStop(0.92, '#99b0b6');
+  mrBg.addColorStop(1.0, '#78949b');
+  mr.fillStyle = mrBg;
+  mr.fillRect(0, 0, 512, 256);
+  // Subtle reflected subway tile grid ghosting in lower half of mirror
+  mr.strokeStyle = 'rgba(255,255,255,0.11)';
+  mr.lineWidth = 1;
+  for (let ry = 148; ry < 252; ry += 18) {
+    mr.beginPath();
+    mr.moveTo(0, ry);
+    mr.lineTo(512, ry);
+    mr.stroke();
+  }
+  // Soft warm reflections of overhead milk-glass sconces & ceiling drum lights along upper glass
+  for (const gx of [86, 198, 314, 426]) {
+    const gOrb = mr.createRadialGradient(gx, 42, 4, gx, 46, 74);
+    gOrb.addColorStop(0.0, 'rgba(255, 250, 232, 0.80)');
+    gOrb.addColorStop(0.42, 'rgba(255, 236, 192, 0.28)');
+    gOrb.addColorStop(1.0, 'rgba(255, 236, 192, 0.0)');
+    mr.fillStyle = gOrb;
+    mr.fillRect(gx - 78, 0, 156, 136);
+  }
+  // Crisp diagonal architectural glass specular bands
+  mr.save();
+  mr.fillStyle = 'rgba(255, 255, 255, 0.16)';
+  for (const sx of [34, 206, 388]) {
+    mr.beginPath();
+    mr.moveTo(sx, 0);
+    mr.lineTo(sx + 58, 0);
+    mr.lineTo(sx - 38, 256);
+    mr.lineTo(sx - 96, 256);
+    mr.closePath();
+    mr.fill();
+  }
+  mr.restore();
+  // Subtle silvered bevel perimeter line
+  mr.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+  mr.lineWidth = 6;
+  mr.strokeRect(5, 5, 502, 246);
+
+  // 34. Vintage Framed Enamel Sign: "EMPLOYEES MUST WASH HANDS"
+  const { canvas: whC, ctx: wh } = createCanvas(384, 512);
+  wh.fillStyle = '#e5dac0';
+  wh.fillRect(0, 0, 384, 512);
+  wh.strokeStyle = '#11444c';
+  wh.lineWidth = 16;
+  wh.strokeRect(18, 18, 348, 476);
+  wh.strokeStyle = '#b6852e';
+  wh.lineWidth = 5;
+  wh.strokeRect(34, 34, 316, 444);
+  wh.fillStyle = '#11444c';
+  wh.fillRect(42, 46, 300, 86);
+  wh.textAlign = 'center';
+  wh.fillStyle = '#fff5dc';
+  wh.font = 'bold 38px "Outfit", sans-serif';
+  wh.fillText('NOTICE', 192, 102);
+  wh.fillStyle = '#0f172a';
+  wh.font = 'bold 34px "Outfit", sans-serif';
+  wh.fillText('EMPLOYEES', 192, 200);
+  wh.fillText('MUST WASH', 192, 248);
+  wh.fillText('HANDS', 192, 296);
+  wh.fillStyle = '#991b1b';
+  wh.font = 'bold 21px "IBM Plex Mono", monospace';
+  wh.fillText('BEFORE RETURNING', 192, 354);
+  wh.fillText('TO LANES OR BAR', 192, 384);
+  wh.fillStyle = '#11444c';
+  wh.font = 'bold 17px "IBM Plex Mono", monospace';
+  wh.fillText('DETROIT HEALTH DEPT · 1954', 192, 444);
+
+  // 35. Framed Mid-Century Restroom Art Print A (Detroit Classic Bowling Poster)
+  const { canvas: raC, ctx: ra } = createCanvas(384, 512);
+  const raBg = ra.createLinearGradient(0, 0, 0, 512);
+  raBg.addColorStop(0, '#123e47');
+  raBg.addColorStop(0.65, '#195460');
+  raBg.addColorStop(1, '#0d2d34');
+  ra.fillStyle = raBg;
+  ra.fillRect(0, 0, 384, 512);
+  ra.strokeStyle = '#e7c268';
+  ra.lineWidth = 10;
+  ra.strokeRect(20, 20, 344, 472);
+  // Cream mid-century tilted diamond backdrop
+  ra.fillStyle = '#f3ebd8';
+  ra.beginPath();
+  ra.moveTo(192, 74);
+  ra.lineTo(318, 224);
+  ra.lineTo(192, 374);
+  ra.lineTo(66, 224);
+  ra.closePath();
+  ra.fill();
+  // Iconic bowling pin & crimson ball graphic
+  ra.fillStyle = '#ffffff';
+  ra.strokeStyle = '#123e47';
+  ra.lineWidth = 4;
+  ra.beginPath();
+  ra.ellipse(174, 248, 30, 68, -0.1, 0, Math.PI * 2);
+  ra.fill();
+  ra.stroke();
+  ra.fillStyle = '#c8342d';
+  ra.fillRect(154, 198, 36, 10);
+  ra.fillRect(156, 214, 34, 8);
+  ra.fillStyle = '#c8342d';
+  ra.beginPath();
+  ra.arc(228, 272, 42, 0, Math.PI * 2);
+  ra.fill();
+  ra.fillStyle = '#f3ebd8';
+  for (const [hx, hy] of [[218, 258], [234, 254], [228, 272]]) {
+    ra.beginPath();
+    ra.arc(hx, hy, 4.5, 0, Math.PI * 2);
+    ra.fill();
+  }
+  ra.textAlign = 'center';
+  ra.fillStyle = '#fff5dc';
+  ra.font = 'bold 34px "Outfit", sans-serif';
+  ra.fillText('WOODWARD', 192, 426);
+  ra.fillStyle = '#fbbf24';
+  ra.font = 'bold 20px "IBM Plex Mono", monospace';
+  ra.fillText('DETROIT · EST. 1954', 192, 460);
+
+  // 36. Framed Mid-Century Art Print B (Atomic Powder Lounge Botanical & Starburst Print)
+  const { canvas: rbC, ctx: rb } = createCanvas(384, 512);
+  rb.fillStyle = '#f5eee0';
+  rb.fillRect(0, 0, 384, 512);
+  rb.strokeStyle = '#c89b44';
+  rb.lineWidth = 10;
+  rb.strokeRect(20, 20, 344, 472);
+  // Mid-century terracotta & seafoam organic boomerang shapes
+  rb.fillStyle = '#256c75';
+  rb.beginPath();
+  rb.ellipse(156, 200, 74, 108, -0.25, 0, Math.PI * 2);
+  rb.fill();
+  rb.fillStyle = '#d98a52';
+  rb.beginPath();
+  rb.ellipse(234, 280, 62, 86, 0.3, 0, Math.PI * 2);
+  rb.fill();
+  // Crisp gold mid-century starbursts over composition
+  rb.strokeStyle = '#fff4d4';
+  rb.lineWidth = 3.5;
+  for (const [sx, sy, sr] of [[146, 178, 34], [244, 256, 26], [250, 126, 22]]) {
+    for (let k = 0; k < 4; k++) {
+      const a = (k * Math.PI) / 4;
+      rb.beginPath();
+      rb.moveTo(sx - Math.cos(a) * sr, sy - Math.sin(a) * sr);
+      rb.lineTo(sx + Math.cos(a) * sr, sy + Math.sin(a) * sr);
+      rb.stroke();
+    }
+  }
+  rb.textAlign = 'center';
+  rb.fillStyle = '#164148';
+  rb.font = 'bold 28px "Outfit", sans-serif';
+  rb.fillText('MOTOR CITY', 192, 422);
+  rb.fillStyle = '#a1622a';
+  rb.font = 'bold 18px "IBM Plex Mono", monospace';
+  rb.fillText('MID-CENTURY LOUNGE', 192, 454);
+
+  // 37. Vintage 1950s Chrome Grooming Vending Dispenser Faceplate
+  const { canvas: vdC, ctx: vd } = createCanvas(256, 384);
+  const vdBg = vd.createLinearGradient(0, 0, 0, 384);
+  vdBg.addColorStop(0, '#eef4f6');
+  vdBg.addColorStop(0.5, '#d6e2e6');
+  vdBg.addColorStop(1, '#bccbd0');
+  vd.fillStyle = vdBg;
+  vd.fillRect(0, 0, 256, 384);
+  vd.fillStyle = '#154e56';
+  vd.fillRect(14, 18, 228, 84);
+  vd.strokeStyle = '#d9a848';
+  vd.lineWidth = 4;
+  vd.strokeRect(14, 18, 228, 84);
+  vd.textAlign = 'center';
+  vd.fillStyle = '#fff5dc';
+  vd.font = 'bold 26px "Outfit", sans-serif';
+  vd.fillText('FRESH UP', 128, 56);
+  vd.fillStyle = '#5eead4';
+  vd.font = 'bold 17px "IBM Plex Mono", monospace';
+  vd.fillText('10¢  ·  INSERT DIME', 128, 86);
+  // Two product display windows
+  for (const [wx, label, col] of [[24, 'COMB', '#c8342d'], [136, 'MINTS', '#1b6d72']] as Array<[number, string, string]>) {
+    vd.fillStyle = '#1e293b';
+    vd.fillRect(wx, 122, 96, 138);
+    vd.fillStyle = col;
+    vd.fillRect(wx + 12, 138, 72, 86);
+    vd.fillStyle = '#fff8e7';
+    vd.font = 'bold 18px "Outfit", sans-serif';
+    vd.fillText(label, wx + 48, 188);
+    vd.fillStyle = '#fbbf24';
+    vd.font = 'bold 14px "IBM Plex Mono", monospace';
+    vd.fillText('PULL', wx + 48, 248);
+  }
+  // Dispense chute tray
+  vd.fillStyle = '#243038';
+  vd.fillRect(28, 294, 200, 62);
+  vd.strokeStyle = '#94a3b8';
+  vd.lineWidth = 3;
+  vd.strokeRect(28, 294, 200, 62);
+
   return {
     pylonSignMap: configureTexture(pyC, true, 1, 1, maxAniso, true),
     marqueeLetterboxMap: configureTexture(mqC, true, 1, 1, maxAniso, true),
@@ -2469,6 +2964,24 @@ function buildSignageAndScreenMaps(maxAniso: number) {
     warmPoolGlowTex: configureTexture(wpC, true, 1, 1, 1, true),
     arcadeGlowTex: configureTexture(agC, true, 1, 1, 1, true),
     aoRadialTex: configureTexture(aoC, false, 1, 1, 1, true),
+    restroomFloorTileAlbedo: configureTexture(rfAlb, true, 1, 1, maxAniso),
+    restroomFloorTileNormal: configureTexture(heightCanvasToNormalCanvas(rfHgt, 2.0), false, 1, 1, maxAniso),
+    restroomWallTileAlbedo: configureTexture(rwAlb, true, 1, 1, maxAniso),
+    restroomWallTileNormal: configureTexture(heightCanvasToNormalCanvas(rwHgt, 2.2), false, 1, 1, maxAniso),
+    restroomWallpaperAlbedo: configureTexture(wpAlb, true, 1, 1, maxAniso),
+    restroomWallpaperNormal: configureTexture(heightCanvasToNormalCanvas(wpHgt, 1.2), false, 1, 1, maxAniso),
+    restroomCeilingAlbedo: configureTexture(rcAlb, true, 1, 1, maxAniso),
+    restroomCeilingNormal: configureTexture(heightCanvasToNormalCanvas(rcHgt, 1.4), false, 1, 1, maxAniso),
+    restroomEnamelAlbedo: configureTexture(enAlb, true, 1, 1, maxAniso),
+    restroomEnamelNormal: configureTexture(heightCanvasToNormalCanvas(enHgt, 1.0), false, 1, 1, maxAniso),
+    restroomMirrorAlbedo: configureTexture(mrC, true, 1, 1, maxAniso, true),
+    restroomWashHandsSignMap: configureTexture(whC, true, 1, 1, maxAniso, true),
+    restroomArtPrintMapA: configureTexture(raC, true, 1, 1, maxAniso, true),
+    restroomArtPrintMapB: configureTexture(rbC, true, 1, 1, maxAniso, true),
+    restroomVendingFrontMap: configureTexture(vdC, true, 1, 1, maxAniso, true),
+    restroomsSignMap: configureTexture(rsC, true, 1, 1, maxAniso, true),
+    menSignMap: makeDoorPlaque('MEN', '#5eead4', 'men'),
+    womenSignMap: makeDoorPlaque('WOMEN', '#fbbf24', 'women'),
   };
 }
 
